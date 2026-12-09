@@ -137,6 +137,52 @@ class HosoQCTest(unittest.TestCase):
             ]),
         )
 
+    def test_prompt_ai_5_sai_5_dung(self):
+        """Chứng minh bộ thử 5 ca SAI (5 cờ) và 5 ca ĐÚNG (0 cờ) trong ket-qua/prompt_ai.md."""
+        phieu = {
+            "C901": _phieu("P901", consent_id="C901"),
+            "C904": _phieu("P904", consent_id="C904", trang_thai="da_rut"),
+            "C905": _phieu("P905", consent_id="C905", nguoi_tick="nhan_vien", lien_he="0"),
+            "C906": _phieu("P906", consent_id="C906"),
+        }
+        bo_sai = {
+            "manifest": [
+                {"file": "clip_sai_01.mp4", "person_id": "P901", "source": "real", "consent_id": "", "ghi_chu": "đã đồng ý miệng"},
+                {"file": "clip_sai_02.mp4", "person_id": "P902", "source": "real", "consent_id": "C999", "ghi_chu": ""},
+                {"file": "clip_sai_03.mp4", "person_id": "P903", "source": "real", "consent_id": "C901", "ghi_chu": ""},
+                {"file": "clip_sai_04.mp4", "person_id": "P904", "source": "real", "consent_id": "C904", "ghi_chu": ""},
+                {"file": "clip_sai_05.mp4", "person_id": "P905", "source": "real", "consent_id": "C905", "ghi_chu": ""},
+            ],
+            "phieu": phieu,
+        }
+        bo_dung = {
+            "manifest": [
+                {"file": "clip_dung_01.mp4", "person_id": "P901", "source": "real", "consent_id": "C901", "ghi_chu": ""},
+                {"file": "clip_dung_02.mp4", "person_id": "P901", "source": "real", "consent_id": "C901", "ghi_chu": ""},
+                {"file": "clip_dung_03.mp4", "person_id": "P906", "source": "real", "consent_id": "C906", "ghi_chu": "GPS tắt khi thu"},
+                {"file": "syn_dung_04.png", "person_id": "SYN-901", "source": "synth", "consent_id": "", "ghi_chu": ""},
+                {"file": "syn_dung_05.png", "person_id": "SYN-902", "source": "synth", "consent_id": "", "ghi_chu": ""},
+            ],
+            "phieu": phieu,
+        }
+        with patch.object(qc, "FLAGS", []):
+            qc.todo1_hoso_phieu(bo_sai)
+            got_sai = [(f["doi_tuong"], f["vi_tri"], f["quy_tac"]) for f in qc.FLAGS]
+        self.assertEqual(len(got_sai), 5)
+        self.assertEqual(
+            got_sai,
+            [
+                ("clip_sai_01.mp4", "consent_id", "thieu_phieu"),
+                ("clip_sai_02.mp4", "consent_id", "phieu_khong_ton_tai"),
+                ("clip_sai_03.mp4", "consent_id", "phieu_sai_nguoi"),
+                ("clip_sai_04.mp4", "consent_id", "phieu_khong_hop_le"),
+                ("clip_sai_05.mp4", "consent_id", "phieu_khong_hop_le"),
+            ],
+        )
+        with patch.object(qc, "FLAGS", []):
+            qc.todo1_hoso_phieu(bo_dung)
+            self.assertEqual(qc.FLAGS, [])
+
 
 if __name__ == "__main__":
     unittest.main()
