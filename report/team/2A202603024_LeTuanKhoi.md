@@ -11,7 +11,9 @@ Thực hiện TODO-3 trong `src/kiem_cabin.py`: đối chiếu sự kiện với
 
 Trên lô luyện, bản gốc tạo 30 cờ, precision bắt buộc 26,7% và recall 30,8% (8/26). Sau TODO-3, script tạo 36 cờ, precision 31,4% và recall 42,3% (11/26). Đây là số liệu của toàn script khi các TODO khác chưa hoàn thành, không phải kết quả cuối của nhóm. Bộ kiểm thử có 12 bài đạt tại thời điểm kiểm tra.
 
-Cần bổ sung mã issue và bằng chứng kiểm tay sau khi nhóm tích hợp report chung.
+Sau khi ghép phần Giang ở `d5b0c53`, chạy lại lô luyện được precision 90,5% và recall 73,1% (19/26); 18/18 bài kiểm thử đạt. Kiểm chéo TODO-1/2 và ghi hai trường hợp biên cần thống nhất trong `report/team/kiem_cheo_hoso_Khoi.md`.
+
+Đã xem năm cờ DMS trên bản script `d5b0c53` và ghi `I-019`–`I-023` trong `ket-qua/issue_list.csv`, kèm ảnh frame và vị trí. `I-019` và `I-020` có thể cùng một lỗi gốc. Cần đối chiếu lại với report nhóm cuối sau khi các phần còn lại được tích hợp.
 
 ## Điều rút ra
 
