@@ -10,10 +10,10 @@ Tài liệu phân chia chi tiết công việc cho **4 thành viên** thực hi�
 
 | Thành viên | Vai trò chính | Code trong `src/kiem_cabin.py` | Hồ sơ & Báo cáo nhóm | Kiểm chéo |
 | :--- | :--- | :--- | :--- | :--- |
-| **Thành viên 1 (Leader): Nguyễn Hữu Đăng (`2A202603300`)** | Setup, Hồ sơ & Tổng hợp | **TODO-1**, **TODO-2** (+ Tuỳ chọn: Danh tính nâng cao) | Điền `TEAM.md`, chạy `cham_report.py`, tổng hợp Ô 4 (`report/team/group_report.md`), soát fork & push | Thành viên 2 |
-| **Thành viên 2** | Chuyên trách DMS (Sự kiện & EAR) | **TODO-3**, **TODO-4** (+ Tuỳ chọn: MAR / Kịch bản) | Xác nhận **5–6 cờ DMS** trên `CAB-B01` (dùng `xem.py ear` / `xem.py dms`) + điền `ket-qua/issue_list.csv` | Thành viên 1 |
-| **Thành viên 3** | Chuyên trách Điểm mặt & AI Prompt | **TODO-5** (+ Tuỳ chọn: Vị trí Bài 3) | Viết `ket-qua/prompt_ai.md` (prompt + 5 ca sai + 5 ca đúng) & xác nhận **4–5 cờ Bài 3** | Thành viên 4 |
-| **Thành viên 4** | Chuyên trách OMS (Mặt nạ & Pose) | **TODO-6**, **TODO-7** (+ Tuỳ chọn: OMS nâng cao) | Xác nhận **toàn bộ cờ OMS mức `cao`** + mẫu OMS khác (dùng `xem.py oms`), điền `ket-qua/issue_list.csv` | Thành viên 3 |
+| **Thành viên 1 (Leader): Nguyễn Hữu Đăng (`2A202603300`)** | Setup, Hồ sơ & Tổng hợp | **TODO-1**, **TODO-2** (+ Tuỳ chọn: Danh tính nâng cao) | Điền `TEAM.md`, chạy `cham_report.py`, tổng hợp Ô 4 (`report/team/group_report.md`), soát fork & push | Tuan-Bach |
+| **Thành viên 2: `Tuan-Bach`** | Chuyên trách DMS (Sự kiện & EAR) | **TODO-3**, **TODO-4** (+ Tuỳ chọn: MAR / Kịch bản) | Xác nhận **5–6 cờ DMS** trên `CAB-B01` (dùng `xem.py ear` / `xem.py dms`) + điền `ket-qua/issue_list.csv` | Nguyễn Hữu Đăng |
+| **Thành viên 3: `hungvu208`** | Chuyên trách Điểm mặt & AI Prompt | **TODO-5** (+ Tuỳ chọn: Vị trí Bài 3) | Viết `ket-qua/prompt_ai.md` (prompt + 5 ca sai + 5 ca đúng) & xác nhận **4–5 cờ Bài 3** | hungnv0903 |
+| **Thành viên 4: `hungnv0903`** | Chuyên trách OMS (Mặt nạ & Pose) | **TODO-6**, **TODO-7** (+ Tuỳ chọn: OMS nâng cao) | Xác nhận **toàn bộ cờ OMS mức `cao`** + mẫu OMS khác (dùng `xem.py oms`), điền `ket-qua/issue_list.csv` | hungvu208 |
 
 ---
 
@@ -35,7 +35,7 @@ Tài liệu phân chia chi tiết công việc cho **4 thành viên** thực hi�
 
 ---
 
-### Thành viên 2 — DMS (Sự kiện & EAR)
+### Thành viên 2 — `Tuan-Bach` — DMS (Sự kiện & EAR)
 - **Code phụ trách:**
   - `todo3_dms_su_kien_vs_frame(L)`: Đối chiếu 2 chiều `events.csv` ↔ `frames.csv`:
     - Sự kiện `eyes_closed` không được chứa `eye=open`; `yawn`/`phone` phải khớp ≥ 50% số frame.
@@ -49,7 +49,7 @@ Tài liệu phân chia chi tiết công việc cho **4 thành viên** thực hi�
 
 ---
 
-### Thành viên 3 — Điểm mặt DMS (Bài 3) & Quy tắc AI
+### Thành viên 3 — `hungvu208` — Điểm mặt DMS (Bài 3) & Quy tắc AI
 - **Code phụ trách:**
   - `todo5_bai3_cau_truc(L)`: Kiểm tra 50 điểm mặt theo `(clip, frame)` — trùng `point_id`, thiếu skeleton, vừa `occluded=1` vừa `outside=1`, đảo trái/phải theo ảnh (`mattrai` 14–21 < `matphai` 22–29; `longmaytrai` 0–4 < `longmayphai` 5–9). Dùng `gop_frame()` gộp đoạn liền nhau.
   - *(Tuỳ chọn +2.5đ)*: `tuychon_bai3_vi_tri(L)` (điểm ngoài hộp mặt, nhảy > 10% bề rộng mặt, thứ tự dọc mắt < mũi < miệng).
@@ -61,7 +61,7 @@ Tài liệu phân chia chi tiết công việc cho **4 thành viên** thực hi�
 
 ---
 
-### Thành viên 4 — OMS (Mặt nạ dây an toàn & Pose)
+### Thành viên 4 — `hungnv0903` — OMS (Mặt nạ dây an toàn & Pose)
 - **Code phụ trách:**
   - `todo6_bai2_mat_na(L)`: Kiểm tra `seatbelt` (`part`/`seat`) — `belt=fastened` mà thiếu mặt nạ `diagonal`, cổ tay (pose 10, 11) `Visible` nằm trong mặt nạ dây chéo (phủ tay), hai mặt nạ trùng nhau > 30% diện tích mặt nạ nhỏ hơn (dùng `PIL.ImageDraw.polygon` + `numpy`).
   - `todo7_bai4_pose(L)`: Kiểm tra 17 điểm pose (`L = trái ảnh = số lẻ`) — `person` thiếu skeleton, `occluded=1` & `outside=1`, dưới 6 điểm `Visible` mà `scope != UNCERTAIN_SCOPE`, đảo L/R vai (7 < 6) & hông (13 < 12) *(không kiểm cổ tay)*.
