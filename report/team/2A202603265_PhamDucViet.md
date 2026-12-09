@@ -6,8 +6,6 @@
 
 ## Phần việc và bằng chứng
 
-Tôi là TV3, phụ trách DMS Bài 3 (EAR, Facial Landmark 50) và kiểm mẫu ngoài cờ.
-
 - Code `src/qc_dms_bai3.py`:
   - `TODO-4` (`ear_vs_nhan`): EAR từng mắt, ngưỡng 45% trung vị EAR frame `eye=open` của từng clip, đoạn ≥ 5 frame. Không dùng ngưỡng cứng 0,2 nên clip đeo kính `cab_9002` không bị cờ nhầm.
   - `TODO-5`: `trung_point_id`, `thieu_skeleton`, `occ_va_out`, `dao_trai_phai`.
