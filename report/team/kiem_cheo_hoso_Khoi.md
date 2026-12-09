@@ -19,3 +19,16 @@ Không sửa code của Giang trong lần kiểm chéo này. Trước khi chốt
 ## Bàn giao report
 
 `ket-qua/report_CAB-B01.csv` trong commit này được sinh trước khi ghép TODO-3: hiện script ở `d5b0c53` tạo 43 cờ, trong đó có 11 cờ DMS. Cần Quang chạy lại report cuối sau khi tích hợp các phần còn lại, rồi đối chiếu lại issue list. I-019 đến I-023 là năm cờ DMS đã được Khôi kiểm sơ bộ trên `d5b0c53`; I-019 và I-020 có thể là cùng một lỗi gốc.
+
+## Phản hồi của Nguyễn Trường Giang (`2A202603073`)
+
+Cảm ơn Khôi đã kiểm chéo rất kỹ phần TODO-1/2 và chỉ rõ hai trường hợp biên. Đối chiếu lại guideline (`docs/ma-quy-tac.md`, `src/kiem_cabin.py`, `luyen/dap_an_CAB-L01.csv`), tôi chốt phương án xử lý cho hai điểm như sau:
+
+1. **Điểm 1 — Cảnh báo rò rỉ `train`/`val` (`ro_ri_nguoi`): GIỮ NGUYÊN `len(splits) > 1`.**
+   - Trong `docs/ma-quy-tac.md` (dòng 13), định nghĩa của `ro_ri_nguoi` là **"một người nhiều tập"**, và hành động khắc phục trong `CAB-L01-038` là **"đưa mọi clip của người này về một tập"**.
+   - Về nguyên tắc chia tập dữ liệu khuôn mặt/cabin (`person-disjoint`), nếu cùng một người vừa nằm ở `train` vừa nằm ở `val` thì vẫn xảy ra rò rỉ danh tính khi chọn siêu tham số/ngưỡng, không chỉ riêng cặp `train`/`test`.
+   - Cả `CAB-L01` và `CAB-B01` hiện chỉ có 2 nhãn `train` và `test`, nên giữ `len(splits) > 1` khớp hoàn toàn đáp án lô hiện tại và an toàn hơn nếu sau này có thêm tập `val`. Đã ghi rõ chú thích trong `src/kiem_cabin.py` và bổ sung test xác nhận hành vi này trong `tests/test_hoso_qc.py`.
+2. **Điểm 2 — Nguồn không xác định bị gọi là synthetic (`synth_trong_test`): ĐỒNG Ý VÀ ĐÃ SỬA.**
+   - Nhận xét của Khôi hoàn toàn xác đáng: điều kiện cũ `source != "real"` sẽ gán nhầm mã `synth_trong_test` cho dòng có `source` trống hoặc giá trị lạ dù chưa có căn cứ đó là dữ liệu synthetic.
+   - Đã thu hẹp điều kiện trong `todo2_hoso_chia_tap_ma_tran` thành `source == "synth" and split == "test"` (đúng với định nghĩa `synthetic không được nằm ở test` và các giá trị `real`/`synth` trong `manifest.csv`), đồng thời bổ sung test biên cho `source=""` và `source="unknown"` trong `tests/test_hoso_qc.py`.
+3. **Đồng bộ report**: `ket-qua/report_CAB-B01.csv` đã được cập nhật lại ở commit `4b882be` (sau khi sửa 3 cờ nhầm TODO-3 trong PR #4), hiện có **40 cờ** khớp 100% script trên `main` và khớp toàn bộ **23 issue (`I-001`–`I-023`)** trong `ket-qua/issue_list.csv`. Phần kiểm chéo chi tiết TODO-3 của Khôi được ghi tại `report/team/kiem_cheo_dms_Giang.md`.

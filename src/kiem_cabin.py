@@ -188,7 +188,7 @@ def todo2_hoso_chia_tap_ma_tran(L):
         source = r.get("source", "").strip()
         split = L["chia_tap"].get(ten_file, "").strip()
         if split:
-            if source != "real" and split == "test":
+            if source == "synth" and split == "test":
                 flag("hoso", ten_file, "split", "synth_trong_test", "cao", "Ô 3",
                      f"dữ liệu synthetic ({pid}) nằm trong tập test")
             if pid:
@@ -198,6 +198,8 @@ def todo2_hoso_chia_tap_ma_tran(L):
             if nguoi:
                 dem_ma_tran[(nguoi.get("phu_kien", "").strip(), r.get("light", "").strip())] += 1
 
+    # Theo docs/ma-quy-tac.md ("một người nhiều tập") và nguyên tắc person-disjoint,
+    # một person_id không được xuất hiện ở quá 1 tập (train/val/test).
     for pid in sorted(tap_cua_nguoi):
         splits = tap_cua_nguoi[pid]
         if len(splits) > 1:
