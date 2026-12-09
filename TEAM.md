@@ -1,8 +1,8 @@
 # Nhóm Day 23 · Cabin Data QC
 
-- Tên nhóm
-- Level/lớp
-- URL fork public
+- Tên nhóm: T012
+- Level/lớp: K5 · L2A
+- URL fork public: https://github.com/rifujin123/K5-L2A-DAY23-T012-CabinDataQC
 
 | MSSV | Họ và tên | Phần việc | Người kiểm chéo |
 | --- | --- | --- | --- |
