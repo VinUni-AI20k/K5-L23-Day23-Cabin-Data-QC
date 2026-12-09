@@ -1,0 +1,25 @@
+ma_issue,doi_tuong,vi_tri,quy_tac,ket_qua,doi_chieu
+Q-001,cab_2033.mp4,consent_id,thieu_phieu,khop_du_lieu_nguon,source=real; consent_id=(trống)
+Q-002,cab_2042.mp4,consent_id,phieu_khong_hop_le,khop_du_lieu_nguon,C021: trang_thai=da_rut
+Q-003,cab_2051.mp4,consent_id,phieu_khong_hop_le,khop_du_lieu_nguon,C021: trang_thai=da_rut
+Q-004,cab_2082.mp4,consent_id,phieu_khong_hop_le,khop_du_lieu_nguon,C045: nguoi_tick=nhan_vien
+Q-005,cab_2094.mp4,consent_id,phieu_sai_nguoi,khop_du_lieu_nguon,manifest.person_id=P002; phiếu.person_id=P001
+Q-006,cab_2115.mp4,consent_id,phieu_khong_hop_le,khop_du_lieu_nguon,C045: nguoi_tick=nhan_vien
+Q-007,cab_2184.mp4,consent_id,phieu_khong_hop_le,khop_du_lieu_nguon,C021: trang_thai=da_rut
+Q-008,cab_2214.mp4,consent_id,phieu_khong_hop_le,khop_du_lieu_nguon,C026: rut_lai=0
+Q-009,cab_2220.mp4,consent_id,phieu_khong_hop_le,khop_du_lieu_nguon,C021: trang_thai=da_rut
+Q-010,cab_2230.mp4,consent_id,phieu_khong_hop_le,khop_du_lieu_nguon,C026: rut_lai=0
+Q-011,cab_2242.mp4,consent_id,phieu_khong_hop_le,khop_du_lieu_nguon,C045: nguoi_tick=nhan_vien
+Q-012,cab_2251.mp4,consent_id,phieu_khong_hop_le,khop_du_lieu_nguon,C026: rut_lai=0
+Q-013,cab_2255.mp4,consent_id,phieu_khong_hop_le,khop_du_lieu_nguon,C045: nguoi_tick=nhan_vien
+Q-014,cab_2260.mp4,consent_id,phieu_khong_hop_le,khop_du_lieu_nguon,C026: rut_lai=0
+Q-015,cab_2275.mp4,consent_id,thieu_phieu,khop_du_lieu_nguon,source=real; consent_id=(trống)
+Q-016,cab_2279.mp4,consent_id,phieu_khong_hop_le,khop_du_lieu_nguon,C021: trang_thai=da_rut
+Q-017,cab_2290.mp4,consent_id,phieu_khong_hop_le,khop_du_lieu_nguon,C026: rut_lai=0
+Q-018,syn_0001.png,split,synth_trong_test,khop_du_lieu_nguon,source=synth; split=test
+Q-019,syn_0002.png,split,synth_trong_test,khop_du_lieu_nguon,source=synth; split=test
+Q-020,syn_0003.png,split,synth_trong_test,khop_du_lieu_nguon,source=synth; split=test
+Q-021,P002,split,ro_ri_nguoi,khop_du_lieu_nguon,cab_2074.mp4=train; cab_2094.mp4=test; cab_2177.mp4=test; cab_2239.mp4=test; cab_2259.mp4=test; cab_2280.mp4=test
+Q-022,ma_tran,khau_trang|dem_ir,o_thieu,khop_du_lieu_nguon,clip real=7; mục tiêu=10
+Q-023,ma_tran,khau_trang|nang_gat,o_thieu,khop_du_lieu_nguon,clip real=0; mục tiêu=10
+Q-024,ma_tran,khau_trang|ham,o_thieu,khop_du_lieu_nguon,clip real=8; mục tiêu=10
