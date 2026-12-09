@@ -147,6 +147,41 @@ class Todo2ChiaTapMaTranTest(unittest.TestCase):
             },
         )
 
+    def test_bien_kiem_cheo_train_val_va_source_khong_xac_dinh(self):
+        """Kiểm thử hai ca biên từ kiểm chéo của Lê Tuấn Khôi (kiem_cheo_hoso_Khoi.md)."""
+        L = {
+            "manifest": [
+                {"file": "tv1.mp4", "person_id": "P10", "source": "real", "light": "ngay"},
+                {"file": "tv2.mp4", "person_id": "P10", "source": "real", "light": "ngay"},
+                {"file": "u1.mp4", "person_id": "P11", "source": "", "light": "ngay"},
+                {"file": "u2.mp4", "person_id": "P12", "source": "unknown", "light": "ngay"},
+                {"file": "s_test.png", "person_id": "SYN-9", "source": "synth", "light": "ngay"},
+            ],
+            "nguoi": {
+                "P10": {"person_id": "P10", "phu_kien": "khong", "nguon": "real"},
+                "P11": {"person_id": "P11", "phu_kien": "khong", "nguon": "real"},
+                "P12": {"person_id": "P12", "phu_kien": "khong", "nguon": "real"},
+                "SYN-9": {"person_id": "SYN-9", "phu_kien": "khong", "nguon": "synth"},
+            },
+            "chia_tap": {
+                "tv1.mp4": "train",
+                "tv2.mp4": "val",     # cùng người ở train và val -> vẫn rò rỉ (person-disjoint)
+                "u1.mp4": "test",     # source trống -> KHÔNG được gán nhầm synth_trong_test
+                "u2.mp4": "test",     # source lạ -> KHÔNG được gán nhầm synth_trong_test
+                "s_test.png": "test", # source=synth -> bắt synth_trong_test
+            },
+            "muc_tieu": {"muc_tieu_moi_o": 2, "hang": ["khong"], "cot": ["ngay"]},
+        }
+        flags = self._run_todo2(L)
+        got = {(f["doi_tuong"], f["vi_tri"], f["quy_tac"]) for f in flags}
+        self.assertEqual(
+            got,
+            {
+                ("P10", "split", "ro_ri_nguoi"),
+                ("s_test.png", "split", "synth_trong_test"),
+            },
+        )
+
 
 class DanhTinhNangCaoTest(unittest.TestCase):
     """Kiểm thử 5 ca sai cố ý và 5 ca đúng hợp lệ cho quy tắc Danh tính nâng cao."""
