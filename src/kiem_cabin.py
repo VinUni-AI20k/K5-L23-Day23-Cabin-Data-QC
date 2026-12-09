@@ -199,7 +199,41 @@ def todo7_bai4_pose(L):
     - dưới 6 điểm Visible mà scope khác UNCERTAIN_SCOPE (khi còn mốc đầu 1–5);
     - L/R theo ảnh: x(7) < x(6) và x(13) < x(12). KHÔNG kiểm cổ tay: khoanh tay là hợp lệ.
     """
-    pass
+    ten = L["ten_lop"]
+    for img, anns in L["anh"].items():
+        for a in anns:
+            if ten[a["category_id"]] != "person":
+                continue
+            aid = a["id"]
+            pts = L["pose"].get(aid)
+            if not pts:
+                flag("oms", img, f"ann={aid}", "thieu_pose", "cao", "Bài 4",
+                     "person không có skeleton pose")
+                continue
+
+            occ_out = [p for p, r in sorted(pts.items())
+                       if r["occluded"] == "1" and r["outside"] == "1"]
+            if occ_out:
+                flag("oms", img, f"ann={aid}", "pose_occ_out", "cao", "Bài 4",
+                     f"điểm vừa occluded vừa outside: {occ_out}")
+
+            vis = [p for p, r in pts.items()
+                   if r["x"] != "" and r["occluded"] == "0" and r["outside"] == "0"]
+            scopes = {r.get("scope", "").strip() for r in pts.values() if r.get("scope", "").strip()}
+            if any(p in vis for p in MOC_DAU) and len(vis) < NGUONG_POSE_VISIBLE and "UNCERTAIN_SCOPE" not in scopes:
+                flag("oms", img, f"ann={aid}", "pose_thieu_scope", "cao", "Bài 4",
+                     f"chỉ {len(vis)} điểm Visible, thiếu UNCERTAIN_SCOPE")
+
+            dao = []
+            for r_id, l_id, ten_cap in ((6, 7, "vai"), (12, 13, "hong")):
+                if r_id in pts and l_id in pts:
+                    pr, pl = pts[r_id], pts[l_id]
+                    if pr["x"] != "" and pl["x"] != "" and pr["outside"] == "0" and pl["outside"] == "0":
+                        if float(pl["x"]) >= float(pr["x"]):
+                            dao.append(f"{ten_cap}(x{l_id}={pl['x']}>=x{r_id}={pr['x']})")
+            if dao:
+                flag("oms", img, f"ann={aid}", "pose_dao_lr", "cao", "Bài 4",
+                     "đảo L/R theo ảnh: " + ", ".join(dao))
 
 # =====================================================================
 # TUỲ CHỌN (+)
