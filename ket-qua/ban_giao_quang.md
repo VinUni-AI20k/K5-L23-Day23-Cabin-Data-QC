@@ -10,6 +10,8 @@ Ngô Thị Minh Quang · 2A202603146. Phạm vi theo bảng phân công: TODO-1/
 - `issue_quang.csv`: 24 cờ TODO-1/2 đã đối chiếu hồ sơ, chờ Hùng kiểm chéo. Không có kết luận kiểm ảnh/video trong tệp này.
 - `issue_list.csv`: đã gộp 24 cờ, chưa phải bản cuối.
 - Báo cáo cá nhân tại `report/team/2A202603146_NgoThiMinhQuang.md`.
+- Đối chiếu lại 24/24 issue khớp bảng nguồn: `ket-qua/doi_chieu_hoso_quang.csv`, tái tạo bằng `python -X utf8 src/doi_chieu_hoso_quang.py`.
+- Tài liệu giải thích quy tắc và ví dụ: `report/team/2A202603146_GiaiThichQuyTac.md`.
 - Mẫu Ô 5 riêng tại `local/tu_cham_2A202603146.csv`, chưa tự điền điểm năng lực thay người học.
 
 ## Cần nhận từ nhóm

@@ -14,6 +14,8 @@ Trên CAB-B01, riêng TODO-1/2 tạo 24 cờ. Đã đối chiếu bảng manifes
 
 Viết `src/gop_issue.py` để gộp CSV đã xác nhận, loại cờ trùng, phát hiện quyết định mâu thuẫn, issue không còn trong report và cờ OMS cao chưa được kiểm. Công cụ không suy ra kết luận từ cờ máy.
 
+Rà soát bổ sung bằng `src/doi_chieu_hoso_quang.py`, đối chiếu trực tiếp bảng nguồn và không gọi TODO-1/2: 24/24 issue khớp dữ liệu. Kết quả lưu tại `ket-qua/doi_chieu_hoso_quang.csv`. Tài liệu `report/team/2A202603146_GiaiThichQuyTac.md` giải thích quy tắc, ví dụ và cách đọc chỉ số để ôn lại phần việc. Toàn bộ 18 bài kiểm thử hiện tại đều đạt. Các bằng chứng này không thay xác nhận kiểm chéo của Hùng.
+
 ## Điều rút ra
 
 Một mã phiếu tồn tại chưa chứng minh file được dùng hợp lệ: cần kiểm đúng người và trạng thái/tick. Synthetic không có phiếu là hợp lệ nhưng synthetic ở test vẫn là lỗi chia tập. Nhiều file dùng chung phiếu sai cần được rà từng file; grader có thể gom chúng thành một lỗi gốc.
