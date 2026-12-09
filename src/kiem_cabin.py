@@ -190,7 +190,70 @@ def todo6_bai2_mat_na(L):
     - hai mặt nạ trùng nhau > 30% diện tích mặt nạ nhỏ hơn.
     Gợi ý: vẽ polygon ra ảnh nhị phân bằng PIL.ImageDraw.polygon rồi so pixel (numpy).
     """
-    pass
+    import numpy as np
+    from PIL import Image, ImageDraw
+
+    img_size = {im["id"]: (int(im["width"]), int(im["height"])) for im in L["coco"]["images"]}
+    ten = L["ten_lop"]
+
+    def ve_mask(ann, w, h):
+        im = Image.new("1", (w, h), 0)
+        dr = ImageDraw.Draw(im)
+        for poly in ann.get("segmentation") or []:
+            if len(poly) >= 6:
+                dr.polygon([(poly[i], poly[i + 1]) for i in range(0, len(poly), 2)], fill=1, outline=1)
+        return np.asarray(im, dtype=bool)
+
+    for img_id, anns in L["anh"].items():
+        w, h = img_size.get(img_id, (1280, 800))
+        persons = [a for a in anns if ten[a["category_id"]] == "person"]
+        belts = [a for a in anns if ten[a["category_id"]] == "seatbelt"]
+
+        diag_seats = {
+            b.get("attributes", {}).get("seat")
+            for b in belts
+            if b.get("attributes", {}).get("part") == "diagonal" and b.get("attributes", {}).get("seat")
+        }
+        for p in persons:
+            at = p.get("attributes", {})
+            if at.get("belt") == "fastened" and at.get("seat") and at.get("seat") not in diag_seats:
+                flag("oms", img_id, f"ann={p['id']}", "thieu_mat_na", "cao", "Bài 2",
+                     f"ghế {at['seat']} belt=fastened nhưng thiếu mặt nạ diagonal")
+
+        belt_masks = [(b, ve_mask(b, w, h)) for b in belts]
+
+        for b, mask in belt_masks:
+            if b.get("attributes", {}).get("part") != "diagonal":
+                continue
+            for p in persons:
+                pts = L["pose"].get(p["id"], {})
+                hit = []
+                for wp in (10, 11):
+                    r = pts.get(wp)
+                    if not r or r["x"] == "" or r["occluded"] != "0" or r["outside"] != "0":
+                        continue
+                    wx, wy = int(round(float(r["x"]))), int(round(float(r["y"])))
+                    if 0 <= wx < w and 0 <= wy < h and mask[wy, wx]:
+                        hit.append(wp)
+                if hit:
+                    flag("oms", img_id, f"ann={b['id']};{p['id']}", "mat_na_phu_tay", "cao", "Bài 2",
+                         f"mặt nạ diagonal phủ cổ tay Visible {hit}")
+
+        for i in range(len(belt_masks)):
+            bi, mi = belt_masks[i]
+            ai = int(mi.sum())
+            if ai == 0:
+                continue
+            for j in range(i + 1, len(belt_masks)):
+                bj, mj = belt_masks[j]
+                aj = int(mj.sum())
+                if aj == 0:
+                    continue
+                inter = int((mi & mj).sum())
+                ratio = inter / min(ai, aj)
+                if ratio > 0.30:
+                    flag("oms", img_id, f"ann={bi['id']};{bj['id']}", "mat_na_trung", "cao", "Bài 2",
+                         f"hai mặt nạ trùng {ratio:.1%} diện tích mặt nạ nhỏ hơn")
 
 def todo7_bai4_pose(L):
     """TODO-7 (Bài 4, pose 17 điểm, L = trái ảnh = số lẻ).
@@ -199,7 +262,39 @@ def todo7_bai4_pose(L):
     - dưới 6 điểm Visible mà scope khác UNCERTAIN_SCOPE (khi còn mốc đầu 1–5);
     - L/R theo ảnh: x(7) < x(6) và x(13) < x(12). KHÔNG kiểm cổ tay: khoanh tay là hợp lệ.
     """
-    pass
+    ten = L["ten_lop"]
+    for img_id, anns in L["anh"].items():
+        for a in anns:
+            if ten[a["category_id"]] != "person":
+                continue
+            pid = a["id"]
+            pts = L["pose"].get(pid, {})
+            if not pts:
+                flag("oms", img_id, f"ann={pid}", "thieu_pose", "cao", "Bài 4",
+                     "person không có pose skeleton")
+                continue
+
+            occ_out = [p for p, r in sorted(pts.items()) if r["occluded"] == "1" and r["outside"] == "1"]
+            if occ_out:
+                flag("oms", img_id, f"ann={pid}", "pose_occ_out", "cao", "Bài 4",
+                     f"điểm vừa occluded vừa outside: {occ_out}")
+
+            vis = {p for p, r in pts.items()
+                   if r["x"] != "" and r["y"] != "" and r["occluded"] == "0" and r["outside"] == "0"}
+            scopes = {r.get("scope", "").strip() for r in pts.values() if r.get("scope", "").strip()}
+            if len(vis) < NGUONG_POSE_VISIBLE and any(p in vis for p in MOC_DAU) and "UNCERTAIN_SCOPE" not in scopes:
+                flag("oms", img_id, f"ann={pid}", "pose_thieu_scope", "cao", "Bài 4",
+                     f"chỉ {len(vis)}/{NGUONG_POSE_VISIBLE} điểm Visible (còn mốc đầu) nhưng thiếu UNCERTAIN_SCOPE")
+
+            loi_lr = []
+            for r_id, l_id, bo_phan in ((6, 7, "vai"), (12, 13, "hông")):
+                if (r_id in pts and l_id in pts
+                        and pts[r_id]["x"] != "" and pts[l_id]["x"] != ""
+                        and pts[r_id]["outside"] == "0" and pts[l_id]["outside"] == "0"):
+                    if float(pts[l_id]["x"]) >= float(pts[r_id]["x"]):
+                        loi_lr.append(f"{bo_phan}: x({l_id})={pts[l_id]['x']} >= x({r_id})={pts[r_id]['x']}")
+            if loi_lr:
+                flag("oms", img_id, f"ann={pid}", "pose_dao_lr", "cao", "Bài 4", "; ".join(loi_lr))
 
 # =====================================================================
 # TUỲ CHỌN (+)
