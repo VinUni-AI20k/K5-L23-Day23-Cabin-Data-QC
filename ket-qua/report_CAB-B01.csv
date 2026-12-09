@@ -1,0 +1,183 @@
+phan,doi_tuong,vi_tri,quy_tac,muc,bai,chi_tiet
+hoso,Nguyen_Van_An_ngap.mp4,file,danh_tinh_ten,cao,Ô 2,tên thật trong file: Nguyen_Van_An_ngap.mp4
+hoso,cab_2252.mp4,ghi_chu,danh_tinh_gps,cao,Ô 2,"toạ độ GPS trong ghi_chu: GPS 21.0285,105.8542 bãi thử"
+dms,cab_1002,120-269,end_nho_hon_start,cao,DMS,dòng 4: end < start
+dms,cab_1005,141-146,su_kien_qua_ngan,cao,DMS,dòng 8: eyes_closed 6 frame
+oms,3,ann=15;18,trung_ghe,cao,Bài 1,"ghế S5: ['adult', 'adult']"
+oms,9,ann=51,tre_ghe_lai,cao,Bài 1,TRE O GHE LAI
+oms,12,ann=85,thieu_thuoc_tinh,cao,Bài 1,THIEU belt
+hoso,cab_2033.mp4,consent_id,thieu_phieu,cao,Ô 2,clip thật (P035) thiếu consent_id
+hoso,cab_2042.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C021 không hợp lệ: trang_thai=da_rut
+hoso,cab_2051.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C021 không hợp lệ: trang_thai=da_rut
+hoso,cab_2082.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C045 không hợp lệ: nguoi_tick=nhan_vien
+hoso,cab_2094.mp4,consent_id,phieu_sai_nguoi,cao,Ô 2,"phiếu C001 thuộc P001, clip thuộc P002"
+hoso,cab_2115.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C045 không hợp lệ: nguoi_tick=nhan_vien
+hoso,cab_2184.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C021 không hợp lệ: trang_thai=da_rut
+hoso,cab_2214.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C026 không hợp lệ: thieu_tick=rut_lai
+hoso,cab_2220.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C021 không hợp lệ: trang_thai=da_rut
+hoso,cab_2230.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C026 không hợp lệ: thieu_tick=rut_lai
+hoso,cab_2242.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C045 không hợp lệ: nguoi_tick=nhan_vien
+hoso,cab_2251.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C026 không hợp lệ: thieu_tick=rut_lai
+hoso,cab_2255.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C045 không hợp lệ: nguoi_tick=nhan_vien
+hoso,cab_2260.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C026 không hợp lệ: thieu_tick=rut_lai
+hoso,cab_2275.mp4,consent_id,thieu_phieu,cao,Ô 2,clip thật (P039) thiếu consent_id
+hoso,cab_2279.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C021 không hợp lệ: trang_thai=da_rut
+hoso,cab_2290.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C026 không hợp lệ: thieu_tick=rut_lai
+hoso,syn_0001.png,split,synth_trong_test,cao,Ô 3,dữ liệu synth nằm trong tập test
+hoso,syn_0002.png,split,synth_trong_test,cao,Ô 3,dữ liệu synth nằm trong tập test
+hoso,syn_0003.png,split,synth_trong_test,cao,Ô 3,dữ liệu synth nằm trong tập test
+hoso,P002,split,ro_ri_nguoi,cao,Ô 3,"P002 có clip ở cả test, train"
+hoso,ma_tran,khau_trang|dem_ir,o_thieu,tb,Ô 1,ô khau_trang × dem_ir: 7 clip thật < mục tiêu 10
+hoso,ma_tran,khau_trang|nang_gat,o_thieu,tb,Ô 1,ô khau_trang × nang_gat: 0 clip thật < mục tiêu 10
+hoso,ma_tran,khau_trang|ham,o_thieu,tb,Ô 1,ô khau_trang × ham: 8 clip thật < mục tiêu 10
+dms,cab_1001,286-348,su_kien_vs_frame,cao,DMS,sự kiện yawn (dòng 3) chỉ có 3/63 frame mouth=yawn
+dms,cab_1004,70-109,su_kien_vs_frame,cao,DMS,sự kiện eyes_closed (dòng 6) có 18/40 frame eye=open
+dms,cab_1007,156-194,su_kien_vs_frame,cao,DMS,sự kiện eyes_closed (dòng 10) có 6/39 frame eye=open
+dms,cab_1007,156-185,chong_lan,tb,DMS,sự kiện eyes_closed dòng 9 (150-185) chồng dòng 10 (156-194)
+dms,cab_1001,226-288,frame_thieu_su_kien,cao,DMS,mouth=yawn liên tục 63 frame nhưng thiếu sự kiện yawn
+dms,cab_1003,230-277,frame_thieu_su_kien,cao,DMS,eye=closed liên tục 48 frame nhưng thiếu sự kiện eyes_closed
+dms,cab_1004,300-304,gia_tri_khong_hop_le,cao,DMS,cột gaze có giá trị ngoài chuẩn: ['']
+dms,cab_1003,154-171,ear_vs_nhan,cao,DMS × Bài 3,eye=open nhưng EAR < 45% trung vị mở (mattrai(med=0.210))
+dms,cab_1004,92-109,ear_vs_nhan,cao,DMS × Bài 3,"eye=open nhưng EAR < 45% trung vị mở (matphai(med=0.303), mattrai(med=0.298))"
+dms,cab_1002,30-30,dao_trai_phai,cao,Bài 3,frame 30: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,31-31,dao_trai_phai,cao,Bài 3,frame 31: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,32-32,dao_trai_phai,cao,Bài 3,frame 32: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,33-33,dao_trai_phai,cao,Bài 3,frame 33: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,34-34,dao_trai_phai,cao,Bài 3,frame 34: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,35-35,dao_trai_phai,cao,Bài 3,frame 35: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,36-36,dao_trai_phai,cao,Bài 3,frame 36: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,37-37,dao_trai_phai,cao,Bài 3,frame 37: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,38-38,dao_trai_phai,cao,Bài 3,frame 38: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,39-39,dao_trai_phai,cao,Bài 3,frame 39: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,40-40,dao_trai_phai,cao,Bài 3,frame 40: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,41-41,dao_trai_phai,cao,Bài 3,frame 41: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,42-42,dao_trai_phai,cao,Bài 3,frame 42: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,43-43,dao_trai_phai,cao,Bài 3,frame 43: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,44-44,dao_trai_phai,cao,Bài 3,frame 44: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,45-45,dao_trai_phai,cao,Bài 3,frame 45: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,46-46,dao_trai_phai,cao,Bài 3,frame 46: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,47-47,dao_trai_phai,cao,Bài 3,frame 47: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,48-48,dao_trai_phai,cao,Bài 3,frame 48: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,49-49,dao_trai_phai,cao,Bài 3,frame 49: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,50-50,dao_trai_phai,cao,Bài 3,frame 50: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,51-51,dao_trai_phai,cao,Bài 3,frame 51: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,52-52,dao_trai_phai,cao,Bài 3,frame 52: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,53-53,dao_trai_phai,cao,Bài 3,frame 53: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,54-54,dao_trai_phai,cao,Bài 3,frame 54: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,55-55,dao_trai_phai,cao,Bài 3,frame 55: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,56-56,dao_trai_phai,cao,Bài 3,frame 56: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,57-57,dao_trai_phai,cao,Bài 3,frame 57: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,58-58,dao_trai_phai,cao,Bài 3,frame 58: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,59-59,dao_trai_phai,cao,Bài 3,frame 59: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1002,60-60,dao_trai_phai,cao,Bài 3,frame 60: vị trí trái/phải theo ảnh bị đảo
+dms,cab_1005,200-200,trung_point_id,cao,Bài 3,frame 200: Point ID lặp [20]
+dms,cab_1005,201-201,trung_point_id,cao,Bài 3,frame 201: Point ID lặp [20]
+dms,cab_1005,202-202,trung_point_id,cao,Bài 3,frame 202: Point ID lặp [20]
+dms,cab_1005,203-203,trung_point_id,cao,Bài 3,frame 203: Point ID lặp [20]
+dms,cab_1005,204-204,trung_point_id,cao,Bài 3,frame 204: Point ID lặp [20]
+dms,cab_1005,205-205,trung_point_id,cao,Bài 3,frame 205: Point ID lặp [20]
+dms,cab_1005,206-206,trung_point_id,cao,Bài 3,frame 206: Point ID lặp [20]
+dms,cab_1005,207-207,trung_point_id,cao,Bài 3,frame 207: Point ID lặp [20]
+dms,cab_1005,208-208,trung_point_id,cao,Bài 3,frame 208: Point ID lặp [20]
+dms,cab_1005,209-209,trung_point_id,cao,Bài 3,frame 209: Point ID lặp [20]
+dms,cab_1006,20-20,thieu_skeleton,cao,Bài 3,frame 20: thiếu skeleton longmayphai
+dms,cab_1006,21-21,thieu_skeleton,cao,Bài 3,frame 21: thiếu skeleton longmayphai
+dms,cab_1006,22-22,thieu_skeleton,cao,Bài 3,frame 22: thiếu skeleton longmayphai
+dms,cab_1006,23-23,thieu_skeleton,cao,Bài 3,frame 23: thiếu skeleton longmayphai
+dms,cab_1006,24-24,thieu_skeleton,cao,Bài 3,frame 24: thiếu skeleton longmayphai
+dms,cab_1006,25-25,thieu_skeleton,cao,Bài 3,frame 25: thiếu skeleton longmayphai
+dms,cab_1006,26-26,thieu_skeleton,cao,Bài 3,frame 26: thiếu skeleton longmayphai
+dms,cab_1006,27-27,thieu_skeleton,cao,Bài 3,frame 27: thiếu skeleton longmayphai
+dms,cab_1006,28-28,thieu_skeleton,cao,Bài 3,frame 28: thiếu skeleton longmayphai
+dms,cab_1006,29-29,thieu_skeleton,cao,Bài 3,frame 29: thiếu skeleton longmayphai
+dms,cab_1006,30-30,thieu_skeleton,cao,Bài 3,frame 30: thiếu skeleton longmayphai
+dms,cab_1006,31-31,thieu_skeleton,cao,Bài 3,frame 31: thiếu skeleton longmayphai
+dms,cab_1006,32-32,thieu_skeleton,cao,Bài 3,frame 32: thiếu skeleton longmayphai
+dms,cab_1006,33-33,thieu_skeleton,cao,Bài 3,frame 33: thiếu skeleton longmayphai
+dms,cab_1006,34-34,thieu_skeleton,cao,Bài 3,frame 34: thiếu skeleton longmayphai
+dms,cab_1006,35-35,thieu_skeleton,cao,Bài 3,frame 35: thiếu skeleton longmayphai
+dms,cab_1006,36-36,thieu_skeleton,cao,Bài 3,frame 36: thiếu skeleton longmayphai
+dms,cab_1006,37-37,thieu_skeleton,cao,Bài 3,frame 37: thiếu skeleton longmayphai
+dms,cab_1006,38-38,thieu_skeleton,cao,Bài 3,frame 38: thiếu skeleton longmayphai
+dms,cab_1006,39-39,thieu_skeleton,cao,Bài 3,frame 39: thiếu skeleton longmayphai
+dms,cab_1006,40-40,thieu_skeleton,cao,Bài 3,frame 40: thiếu skeleton longmayphai
+dms,cab_1006,41-41,thieu_skeleton,cao,Bài 3,frame 41: thiếu skeleton longmayphai
+dms,cab_1006,42-42,thieu_skeleton,cao,Bài 3,frame 42: thiếu skeleton longmayphai
+dms,cab_1006,43-43,thieu_skeleton,cao,Bài 3,frame 43: thiếu skeleton longmayphai
+dms,cab_1006,44-44,thieu_skeleton,cao,Bài 3,frame 44: thiếu skeleton longmayphai
+dms,cab_1006,45-45,thieu_skeleton,cao,Bài 3,frame 45: thiếu skeleton longmayphai
+dms,cab_1006,46-46,thieu_skeleton,cao,Bài 3,frame 46: thiếu skeleton longmayphai
+dms,cab_1006,47-47,thieu_skeleton,cao,Bài 3,frame 47: thiếu skeleton longmayphai
+dms,cab_1006,48-48,thieu_skeleton,cao,Bài 3,frame 48: thiếu skeleton longmayphai
+dms,cab_1006,49-49,thieu_skeleton,cao,Bài 3,frame 49: thiếu skeleton longmayphai
+dms,cab_1006,50-50,thieu_skeleton,cao,Bài 3,frame 50: thiếu skeleton longmayphai
+dms,cab_1006,51-51,thieu_skeleton,cao,Bài 3,frame 51: thiếu skeleton longmayphai
+dms,cab_1006,52-52,thieu_skeleton,cao,Bài 3,frame 52: thiếu skeleton longmayphai
+dms,cab_1006,53-53,thieu_skeleton,cao,Bài 3,frame 53: thiếu skeleton longmayphai
+dms,cab_1006,54-54,thieu_skeleton,cao,Bài 3,frame 54: thiếu skeleton longmayphai
+dms,cab_1006,55-55,thieu_skeleton,cao,Bài 3,frame 55: thiếu skeleton longmayphai
+dms,cab_1006,56-56,thieu_skeleton,cao,Bài 3,frame 56: thiếu skeleton longmayphai
+dms,cab_1006,57-57,thieu_skeleton,cao,Bài 3,frame 57: thiếu skeleton longmayphai
+dms,cab_1006,58-58,thieu_skeleton,cao,Bài 3,frame 58: thiếu skeleton longmayphai
+dms,cab_1006,59-59,thieu_skeleton,cao,Bài 3,frame 59: thiếu skeleton longmayphai
+dms,cab_1006,60-60,thieu_skeleton,cao,Bài 3,frame 60: thiếu skeleton longmayphai
+dms,cab_1006,61-61,thieu_skeleton,cao,Bài 3,frame 61: thiếu skeleton longmayphai
+dms,cab_1006,62-62,thieu_skeleton,cao,Bài 3,frame 62: thiếu skeleton longmayphai
+dms,cab_1006,63-63,thieu_skeleton,cao,Bài 3,frame 63: thiếu skeleton longmayphai
+dms,cab_1006,64-64,thieu_skeleton,cao,Bài 3,frame 64: thiếu skeleton longmayphai
+dms,cab_1006,65-65,thieu_skeleton,cao,Bài 3,frame 65: thiếu skeleton longmayphai
+dms,cab_1006,66-66,thieu_skeleton,cao,Bài 3,frame 66: thiếu skeleton longmayphai
+dms,cab_1006,67-67,thieu_skeleton,cao,Bài 3,frame 67: thiếu skeleton longmayphai
+dms,cab_1006,68-68,thieu_skeleton,cao,Bài 3,frame 68: thiếu skeleton longmayphai
+dms,cab_1006,69-69,thieu_skeleton,cao,Bài 3,frame 69: thiếu skeleton longmayphai
+dms,cab_1006,70-70,thieu_skeleton,cao,Bài 3,frame 70: thiếu skeleton longmayphai
+dms,cab_1006,71-71,thieu_skeleton,cao,Bài 3,frame 71: thiếu skeleton longmayphai
+dms,cab_1006,72-72,thieu_skeleton,cao,Bài 3,frame 72: thiếu skeleton longmayphai
+dms,cab_1006,73-73,thieu_skeleton,cao,Bài 3,frame 73: thiếu skeleton longmayphai
+dms,cab_1006,74-74,thieu_skeleton,cao,Bài 3,frame 74: thiếu skeleton longmayphai
+dms,cab_1006,75-75,thieu_skeleton,cao,Bài 3,frame 75: thiếu skeleton longmayphai
+dms,cab_1006,76-76,thieu_skeleton,cao,Bài 3,frame 76: thiếu skeleton longmayphai
+dms,cab_1006,77-77,thieu_skeleton,cao,Bài 3,frame 77: thiếu skeleton longmayphai
+dms,cab_1006,78-78,thieu_skeleton,cao,Bài 3,frame 78: thiếu skeleton longmayphai
+dms,cab_1006,79-79,thieu_skeleton,cao,Bài 3,frame 79: thiếu skeleton longmayphai
+dms,cab_1006,80-80,thieu_skeleton,cao,Bài 3,frame 80: thiếu skeleton longmayphai
+dms,cab_1006,220-220,occ_va_out,cao,Bài 3,frame 220: điểm vừa Occluded vừa Outside [27]
+dms,cab_1006,221-221,occ_va_out,cao,Bài 3,frame 221: điểm vừa Occluded vừa Outside [27]
+dms,cab_1006,222-222,occ_va_out,cao,Bài 3,frame 222: điểm vừa Occluded vừa Outside [27]
+dms,cab_1006,223-223,occ_va_out,cao,Bài 3,frame 223: điểm vừa Occluded vừa Outside [27]
+dms,cab_1006,224-224,occ_va_out,cao,Bài 3,frame 224: điểm vừa Occluded vừa Outside [27]
+dms,cab_1006,225-225,occ_va_out,cao,Bài 3,frame 225: điểm vừa Occluded vừa Outside [27]
+dms,cab_1006,226-226,occ_va_out,cao,Bài 3,frame 226: điểm vừa Occluded vừa Outside [27]
+dms,cab_1006,227-227,occ_va_out,cao,Bài 3,frame 227: điểm vừa Occluded vừa Outside [27]
+dms,cab_1006,228-228,occ_va_out,cao,Bài 3,frame 228: điểm vừa Occluded vừa Outside [27]
+dms,cab_1006,229-229,occ_va_out,cao,Bài 3,frame 229: điểm vừa Occluded vừa Outside [27]
+dms,cab_1006,230-230,occ_va_out,cao,Bài 3,frame 230: điểm vừa Occluded vừa Outside [27]
+oms,17,ann=117,thieu_mat_na,cao,Bài 2,person ghế S2 belt=fastened nhưng thiếu mặt nạ diagonal
+oms,19,ann=131;132,mat_na_trung,cao,Bài 2,mặt nạ #131 & #132 trùng 91.6% diện tích mặt nạ nhỏ hơn
+oms,21,ann=146;145,mat_na_phu_tay,cao,Bài 2,cổ tay pose 10 Visible nằm trong mặt nạ dây chéo #146
+oms,23,ann=160,pose_dao_lr,cao,Bài 4,"đảo L/R theo ảnh: vai x(7)>x(6), hông x(13)>x(12)"
+oms,26,ann=180,pose_occ_out,cao,Bài 4,điểm vừa occluded vừa outside: [14]
+oms,28,ann=194,pose_thieu_scope,tb,Bài 4,chỉ 5/17 điểm Visible nhưng thiếu UNCERTAIN_SCOPE
+oms,31,ann=206,thieu_pose,cao,Bài 4,person #206 không có skeleton trong pose_points.csv
+hoso,cab_2078.mp4,ghi_chu,danh_tinh_gps_nang_cao,cao,Ô 2,"toạ độ không ghi chữ GPS trong ghi_chu: bãi thử 21.0131, 105.7768"
+hoso,tran.thi.binh_dms03.mp4,file,danh_tinh_ten_nang_cao,cao,Ô 2,tên viết thường trong file: tran.thi.binh_dms03.mp4
+hoso,cab_2276.mp4,ghi_chu,danh_tinh_bien_so,cao,Ô 2,biển số 30A-512.34 trong ghi_chu
+dms,cab_1008,126-173,mar_vs_nhan,tb,DMS (+),MAR >= 0.6 liên tục 48 frame nhưng mouth != yawn
+dms,cab_1003,,lech_kich_ban,tb,DMS (+),"kịch bản DMS-03 lệch sự kiện — eyes_closed: kỳ vọng 2, thực tế 1"
+dms,cab_1005,,lech_kich_ban,tb,DMS (+),"kịch bản DMS-05 lệch sự kiện — eyes_closed: kỳ vọng 0, thực tế 1"
+dms,cab_1007,,lech_kich_ban,tb,DMS (+),"kịch bản DMS-07 lệch sự kiện — eyes_closed: kỳ vọng 1, thực tế 2"
+oms,3,ann=18,seat_theo_hong,tb,Bài 1 × Bài 4,"trung điểm hông (640,319) ở S4, khác nhãn seat=S5"
+oms,10,ann=63,ghe_tre_khong_tre,thap,Bài 1,child_seat #63 (S3) không có nhãn person child — cần mở ảnh kiểm tra
+oms,15,ann=107,seat_theo_hong,tb,Bài 1 × Bài 4,"trung điểm hông (638,320) ở S4, khác nhãn seat=S5"
+oms,15,ann=107;106,ghe_tre_lech,tb,Bài 1,person #107 (seat=S5) nằm trong child_seat #106 (seat=S4)
+oms,18,ann=128,ghe_tre_khong_tre,thap,Bài 1,child_seat #128 (S5) không có nhãn person child — cần mở ảnh kiểm tra
+oms,33,ann=219,belt_khong_can_cu,tb,Bài 1,"belt=fastened nhưng cả hai vai (pose 6, 7) không Visible"
+oms,36,ann=237,ghe_tre_khong_tre,thap,Bài 1,child_seat #237 (S3) không có nhãn person child — cần mở ảnh kiểm tra
+oms,37,ann=242,ghe_tre_khong_tre,thap,Bài 1,child_seat #242 (S4) không có nhãn person child — cần mở ảnh kiểm tra
+oms,38,ann=246,seat_theo_hong,tb,Bài 1 × Bài 4,"trung điểm hông (959,319) ở S3, khác nhãn seat=S4"
+oms,39,ann=257,ghe_tre_khong_tre,thap,Bài 1,child_seat #257 (S4) không có nhãn person child — cần mở ảnh kiểm tra
+dms,cab_1001,180-181,nhay_diem,tb,Bài 3 vị trí,điểm landmark dịch chuyển hơn 10% bề rộng hộp mặt giữa hai frame
+dms,cab_1002,30-30,nhay_diem,tb,Bài 3 vị trí,điểm landmark dịch chuyển hơn 10% bề rộng hộp mặt giữa hai frame
+dms,cab_1002,61-61,nhay_diem,tb,Bài 3 vị trí,điểm landmark dịch chuyển hơn 10% bề rộng hộp mặt giữa hai frame
+dms,cab_1007,90-90,diem_ngoai_hop,tb,Bài 3 vị trí,điểm landmark nằm ngoài vùng landmark của mặt
+dms,cab_1007,90-91,nhay_diem,tb,Bài 3 vị trí,điểm landmark dịch chuyển hơn 10% bề rộng hộp mặt giữa hai frame
