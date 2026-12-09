@@ -173,14 +173,80 @@ def todo4_dms_ear(L):
     """
     pass
 
+
 def todo5_bai3_cau_truc(L):
-    """TODO-5 (Bài 3, Facial Landmark 50). Với mỗi (clip, frame):
-    - Point ID lặp trong group; skeleton thiếu hẳn (mọi điểm của skeleton không có dòng nào);
-    - điểm vừa occluded=1 vừa outside=1;
-    - trái/phải THEO ẢNH: trung bình x của mattrai (14–21) phải nhỏ hơn matphai (22–29);
-      longmaytrai (0–4) nhỏ hơn longmayphai (5–9).
-    Gộp các frame liền nhau bằng gop_frame() để báo theo đoạn.
-    """
+    """TODO-5: Kiem tra cau truc Facial Landmark 50."""
+
+    loi = defaultdict(list)
+
+    for (clip, frame), points in L["diem"].items():
+
+        ids = Counter(int(p["point_id"]) for p in points)
+
+        # Rule 1: Trung Point ID
+        if any(n > 1 for n in ids.values()):
+            loi[(clip, "trung_point_id")].append(frame)
+
+        # Rule 2: Thieu hoan toan mot skeleton
+        for ten, point_ids in SKELETON.items():
+            if not any(pid in ids for pid in point_ids):
+                loi[(clip, "thieu_skeleton")].append(frame)
+                break
+
+        # Rule 3: Vua Occluded vua Outside
+        if any(
+            p["occluded"] == "1" and p["outside"] == "1"
+            for p in points
+        ):
+            loi[(clip, "occ_va_out")].append(frame)
+
+        # Rule 4: Dao trai/phai theo anh
+        diem = diem_dung_duoc(L, clip, frame)
+
+        def trung_binh_x(ten):
+            xs = [
+                diem[pid][0]
+                for pid in SKELETON[ten]
+                if pid in diem
+            ]
+            return statistics.mean(xs) if xs else None
+
+        cap_trai_phai = [
+            ("mattrai", "matphai"),
+            ("longmaytrai", "longmayphai"),
+        ]
+
+        for trai, phai in cap_trai_phai:
+            x_trai = trung_binh_x(trai)
+            x_phai = trung_binh_x(phai)
+
+            if x_trai is None or x_phai is None:
+                continue
+
+            if x_trai >= x_phai:
+                loi[(clip, "dao_trai_phai")].append(frame)
+                break
+
+    # Gop frame lien tiep va xuat report
+    mo_ta = {
+        "trung_point_id": "Point ID bi trung",
+        "thieu_skeleton": "Thieu hoan toan skeleton",
+        "occ_va_out": "Diem vua Occluded vua Outside",
+        "dao_trai_phai": "Nghi van dao trai/phai theo anh",
+    }
+
+    for (clip, quy_tac), frames in sorted(loi.items()):
+        for start, end in gop_frame(frames):
+            flag(
+                "dms",
+                clip,
+                f"{start}-{end}",
+                quy_tac,
+                "cao",
+                "Bài 3",
+                mo_ta[quy_tac],
+            )
+
     pass
 
 def todo6_bai2_mat_na(L):
