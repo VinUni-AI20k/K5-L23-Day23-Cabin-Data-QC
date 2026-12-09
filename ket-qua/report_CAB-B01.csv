@@ -34,6 +34,11 @@ dms,cab_1003,230-277,frame_thieu_su_kien,cao,DMS,"eye=closed: 48 frame, không c
 dms,cab_1004,300-304,gia_tri_khong_hop_le,cao,DMS,gaze: giá trị ngoài tập cho phép
 dms,cab_1004,92-109,su_kien_vs_frame,cao,DMS,dòng 6: eyes_closed chứa frame eye=open
 dms,cab_1007,156-185,chong_lan,cao,DMS,eyes_closed: dòng 9 và 10 chồng lấn
+oms,17,ann=117,thieu_mat_na,cao,Bài 2,S2: belt=fastened nhưng không có mặt nạ diagonal
+oms,19,ann=131;132,mat_na_trung,cao,Bài 2,Chồng 91.6% diện tích mặt nạ nhỏ hơn
+oms,21,ann=146;145,mat_na_phu_tay,cao,Bài 2,S1: mặt nạ diagonal phủ cổ tay Visible 10
+oms,33,ann=219,thieu_mat_na,cao,Bài 2,S5: belt=fastened nhưng không có mặt nạ diagonal
+oms,38,ann=246,thieu_mat_na,cao,Bài 2,S4: belt=fastened nhưng không có mặt nạ diagonal
 hoso,cab_2078.mp4,ghi_chu,danh_tinh_gps_nang_cao,cao,Ô 2,"toạ độ vị trí trong ghi_chu: 21.0131, 105.7768"
 hoso,tran.thi.binh_dms03.mp4,file,danh_tinh_ten_nang_cao,cao,Ô 2,nghi tên thật (chữ thường) trong file: tran.thi.binh
 hoso,Nguyen_Van_An_ngap.mp4,file,danh_tinh_ten,cao,Ô 2,nghi tên thật trong file: Nguyen_Van

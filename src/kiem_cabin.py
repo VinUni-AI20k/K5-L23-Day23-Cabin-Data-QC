@@ -22,6 +22,10 @@ chạy thử trên dòng sai cố ý và dòng đúng trước khi tin; không d
 """
 import argparse, csv, json, math, os, re, statistics
 from collections import Counter, defaultdict
+from itertools import combinations
+
+import numpy as np
+from PIL import Image, ImageDraw
 
 from cabin_chuan import (GIA_TRI, SU_KIEN, SO_FRAME_TOI_THIEU, SKELETON, EAR_DIEM, GHE,
                          THUOC_TINH_PERSON, CAP_POSE, MOC_DAU, NGUONG_POSE_VISIBLE,
@@ -319,7 +323,65 @@ def todo6_bai2_mat_na(L):
     - hai mặt nạ trùng nhau > 30% diện tích mặt nạ nhỏ hơn.
     Gợi ý: vẽ polygon ra ảnh nhị phân bằng PIL.ImageDraw.polygon rồi so pixel (numpy).
     """
-    pass
+    kich_thuoc = {anh["id"]: (anh["width"], anh["height"]) for anh in L["coco"]["images"]}
+    for img, anns in L["anh"].items():
+        nguoi = []
+        mat_na = []
+        day_cheo_theo_ghe = defaultdict(list)
+        width, height = kich_thuoc[img]
+        for ann in anns:
+            lop = L["ten_lop"][ann["category_id"]]
+            at = ann.get("attributes", {})
+            if lop == "person":
+                nguoi.append(ann)
+            if lop != "seatbelt":
+                continue
+
+            # Một annotation có thể gồm nhiều polygon rời; lấy hợp các pixel.
+            raster = Image.new("1", (width, height))
+            draw = ImageDraw.Draw(raster)
+            for polygon in ann.get("segmentation", []):
+                if len(polygon) >= 6 and len(polygon) % 2 == 0:
+                    draw.polygon(list(zip(polygon[::2], polygon[1::2])), fill=1)
+            pixels = np.asarray(raster)
+            dien_tich = np.count_nonzero(pixels)
+            if not dien_tich:
+                continue
+            mat_na.append((ann["id"], pixels, dien_tich))
+            if at.get("part") == "diagonal" and at.get("seat"):
+                day_cheo_theo_ghe[at["seat"]].append((ann["id"], pixels))
+
+        for ann in nguoi:
+            at = ann.get("attributes", {})
+            ghe = at.get("seat")
+            if not ghe:
+                continue
+            day_cheo = day_cheo_theo_ghe.get(ghe, [])
+            pid = ann["id"]
+            if at.get("belt") == "fastened" and not day_cheo:
+                flag("oms", img, f"ann={pid}", "thieu_mat_na", "cao", "Bài 2",
+                     f"{ghe}: belt=fastened nhưng không có mặt nạ diagonal")
+
+            pose = L["pose"].get(pid, {})
+            co_tay = []
+            for diem in (10, 11):
+                p = pose.get(diem)
+                if not p or p["occluded"] != "0" or p["outside"] != "0" or not p["x"] or not p["y"]:
+                    continue
+                x, y = float(p["x"]), float(p["y"])
+                if 0 <= x < width and 0 <= y < height:
+                    co_tay.append((diem, int(x), int(y)))
+            for mid, pixels in day_cheo:
+                diem_bi_phu = [str(diem) for diem, x, y in co_tay if pixels[y, x]]
+                if diem_bi_phu:
+                    flag("oms", img, f"ann={mid};{pid}", "mat_na_phu_tay", "cao", "Bài 2",
+                         f"{ghe}: mặt nạ diagonal phủ cổ tay Visible {', '.join(diem_bi_phu)}")
+
+        for (id_a, pixels_a, area_a), (id_b, pixels_b, area_b) in combinations(mat_na, 2):
+            ty_le = np.count_nonzero(pixels_a & pixels_b) / min(area_a, area_b)
+            if ty_le > 0.30:
+                flag("oms", img, f"ann={id_a};{id_b}", "mat_na_trung", "cao", "Bài 2",
+                     f"Chồng {ty_le:.1%} diện tích mặt nạ nhỏ hơn")
 
 def todo7_bai4_pose(L):
     """TODO-7 (Bài 4, pose 17 điểm, L = trái ảnh = số lẻ).

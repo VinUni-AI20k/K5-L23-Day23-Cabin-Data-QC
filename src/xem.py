@@ -21,6 +21,15 @@ def font(sz):
 
 MAU = {"person": (255, 140, 40), "child_seat": (80, 200, 255), "item": (255, 230, 60), "seatbelt": (240, 60, 200)}
 
+def ve_box_che_khuat(draw, bbox, color):
+    x, y, w, h = map(round, bbox)
+    for dx in range(0, w, 18):
+        for edge_y in (y, y + h):
+            draw.line((x + dx, edge_y, x + min(dx + 11, w), edge_y), fill=color, width=3)
+    for dy in range(0, h, 18):
+        for edge_x in (x, x + w):
+            draw.line((edge_x, y + dy, edge_x, y + min(dy + 11, h)), fill=color, width=3)
+
 def xem_oms(lo, img_id):
     img_id = int(img_id)
     d = json.load(open(os.path.join(lo, "oms", "instances_default.json"), encoding="utf-8"))
@@ -40,10 +49,15 @@ def xem_oms(lo, img_id):
         c = ten[a["category_id"]]; x, y, w, h = a["bbox"]; at = a.get("attributes", {})
         if c == "seatbelt":
             dr.text((x, y - 18), f"#{a['id']} {at.get('part')} {at.get('seat')}", fill=MAU[c], font=f); continue
-        dr.rectangle([x, y, x + w, y + h], outline=MAU[c], width=3)
-        txt = f"#{a['id']} {c} {at.get('seat','?')}"
+        occluded = at.get("occluded")
+        if occluded is True:
+            ve_box_che_khuat(dr, a["bbox"], MAU[c])
+        else:
+            dr.rectangle([x, y, x + w, y + h], outline=MAU[c], width=3)
+        status = {True: "OCC=1", False: "OCC=0"}.get(occluded, "OCC=?")
+        txt = f"#{a['id']} {status} {c} {at.get('seat','?')}"
         if c == "person": txt += f" {at.get('age','?')} {at.get('belt','?')}"
-        dr.text((x + 3, y + 3), txt, fill=MAU[c], font=f)
+        dr.text((x + 3, y + 3), txt, fill=MAU[c], font=f, stroke_width=2, stroke_fill="black")
     pose = defaultdict(list)
     for r in csv.DictReader(open(os.path.join(lo, "oms", "pose_points.csv"), encoding="utf-8")):
         if int(r["image_id"]) == img_id: pose[r["person_ann_id"]].append(r)
@@ -57,7 +71,8 @@ def xem_oms(lo, img_id):
             else: dr.ellipse([x - 5, y - 5, x + 5, y + 5], fill=col)
             dr.text((x + 6, y - 8), str(p), fill=col, font=font(14))
         if pts and pts[0]["scope"]: dr.text((10, 40), f"#{pid}: {pts[0]['scope']}", fill=(255, 255, 0), font=f)
-    dr.text((10, im.size[1] - 26), "pose: xanh = L (số lẻ, trái ảnh)   đỏ = R (số chẵn)   vòng rỗng = Occluded", fill=(255, 255, 255), font=f)
+    dr.text((10, im.size[1] - 48), "Box: nét đứt = OCC=1 (che khuất)   OCC=0 = không che   OCC=? = thiếu trạng thái", fill="white", font=f, stroke_width=2, stroke_fill="black")
+    dr.text((10, im.size[1] - 26), "Pose: xanh = L (số lẻ, trái ảnh)   đỏ = R (số chẵn)   vòng rỗng = Occluded", fill="white", font=f, stroke_width=2, stroke_fill="black")
     out = f"xem_oms_{img_id}.png"; im.save(out); print("->", out)
 
 def doc_frame(video, frame):
