@@ -20,6 +20,6 @@ Em đối chiếu ảnh và lớp nhãn box, mặt nạ, pose trong CVAT với I
 
 ## Kết luận và điều rút ra
 
-**Pass sơ bộ cho checker TODO-6**, không phải quyết định release lô. [Bộ kiểm thử](../../tests/test_todo6.py) đạt 18 ca, gồm kiểm ngưỡng chồng đúng 30%; lô luyện bắt được 2/2 lỗi TODO-6 trong đáp án. Kiểm tay các ca trên chưa chứng minh checker không bỏ sót trên toàn bộ CAB-B01. Phần kiểm chéo TODO-7 chưa được chốt trong báo cáo này.
+**Pass sơ bộ cho checker TODO-6**, không phải quyết định release lô. Kiểm thử cục bộ đạt 18 ca, gồm kiểm ngưỡng chồng đúng 30%; lô luyện bắt được 2/2 lỗi TODO-6 trong đáp án. Kiểm tay các ca trên chưa chứng minh checker không bỏ sót trên toàn bộ CAB-B01. Phần kiểm chéo TODO-7 chưa được chốt trong báo cáo này.
 
 Ảnh 21 cho thấy không nên đổi trạng thái pose chỉ để tắt cờ: cổ tay 10 vẫn nhìn thấy và che một phần dây, nên giữ Visible và chỉ chỉnh mặt nạ để loại vùng cổ tay. Ảnh 38 cho thấy cờ máy có thể phát hiện đúng mâu thuẫn nhưng chỉ ra sai loại lỗi. Giữ nguyên cờ để truy vết, ghi cách xử lý trong issue và không sửa dữ liệu gốc của lab.
