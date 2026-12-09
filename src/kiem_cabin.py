@@ -173,6 +173,19 @@ def todo4_dms_ear(L):
     """
     pass
 
+def _mean_xy(pts):
+    """Return (mean_x, mean_y) for non-empty, non-outside points, or None."""
+    coords = [(float(p["x"]), float(p["y"])) for p in pts if p["x"] != "" and p["y"] != "" and p["outside"] == "0"]
+    if not coords:
+        return None
+    return (sum(x for x, _ in coords) / len(coords), sum(y for _, y in coords) / len(coords))
+
+def _emit_dms_ranges(clip_frames, quy_tac, muc, bai, chi_tiet):
+    """Group consecutive frames per clip with gop_frame() and emit DMS flags."""
+    for clip, frames in sorted(clip_frames.items()):
+        for s, t in gop_frame(frames):
+            flag("dms", clip, f"{s}-{t}", quy_tac, muc, bai, chi_tiet)
+
 def todo5_bai3_cau_truc(L):
     """TODO-5 (Bài 3, Facial Landmark 50). Với mỗi (clip, frame):
     - Point ID lặp trong group; skeleton thiếu hẳn (mọi điểm của skeleton không có dòng nào);
@@ -181,7 +194,41 @@ def todo5_bai3_cau_truc(L):
       longmaytrai (0–4) nhỏ hơn longmayphai (5–9).
     Gộp các frame liền nhau bằng gop_frame() để báo theo đoạn.
     """
-    pass
+    trung_id = defaultdict(list)
+    thieu_sk = defaultdict(list)
+    occ_out = defaultdict(list)
+    dao_lr = defaultdict(list)
+
+    for (clip, frame), pts in L["diem"].items():
+        # 1. Point ID lặp trong cùng group
+        by_group = defaultdict(list)
+        for p in pts:
+            by_group[p["group"]].append(p["point_id"])
+        if any(c > 1 for pids in by_group.values() for c in Counter(pids).values()):
+            trung_id[clip].append(frame)
+
+        # 2. Thiếu hẳn 1 skeleton trong SKELETON
+        present_sk = {p["skeleton"] for p in pts}
+        if any(sk not in present_sk for sk in SKELETON):
+            thieu_sk[clip].append(frame)
+
+        # 3. Điểm vừa occluded=1 vừa outside=1 (khẩu trang outside=1, occluded=0 là hợp lệ)
+        if any(p["occluded"] == "1" and p["outside"] == "1" for p in pts):
+            occ_out[clip].append(frame)
+
+        # 4. Đảo trái/phải theo ảnh (x nhỏ hơn = bên trái ảnh)
+        by_pid = {int(p["point_id"]): p for p in pts}
+        mt = _mean_xy([by_pid[i] for i in SKELETON["mattrai"] if i in by_pid])
+        mp = _mean_xy([by_pid[i] for i in SKELETON["matphai"] if i in by_pid])
+        lmt = _mean_xy([by_pid[i] for i in SKELETON["longmaytrai"] if i in by_pid])
+        lmp = _mean_xy([by_pid[i] for i in SKELETON["longmayphai"] if i in by_pid])
+        if (mt and mp and mt[0] >= mp[0]) or (lmt and lmp and lmt[0] >= lmp[0]):
+            dao_lr[clip].append(frame)
+
+    _emit_dms_ranges(trung_id, "trung_point_id", "cao", "Bài 3", "Point ID lặp trong group")
+    _emit_dms_ranges(thieu_sk, "thieu_skeleton", "cao", "Bài 3", "Thiếu hẳn một skeleton trong frame")
+    _emit_dms_ranges(occ_out, "occ_va_out", "cao", "Bài 3", "Điểm vừa occluded=1 vừa outside=1")
+    _emit_dms_ranges(dao_lr, "dao_trai_phai", "cao", "Bài 3", "Trái/phải landmark bị đảo theo ảnh")
 
 def todo6_bai2_mat_na(L):
     """TODO-6 (Bài 2, mặt nạ dây an toàn; category 'seatbelt', attributes part/seat).
@@ -223,7 +270,71 @@ def tuychon_oms_nang_cao(L):
 def tuychon_bai3_vi_tri(L):
     """(+) điểm ngoài hộp mặt; skeleton nhảy > 10% bề rộng mặt giữa hai frame;
     thứ tự dọc mắt < mũi < miệng (mức thấp: mặt ngửa với camera táp-lô là hợp lệ)."""
-    pass
+    frame_info = {(r["clip"], int(r["frame"])): r for clip_rows in L["frames"].values() for r in clip_rows}
+    ngoai_hop = defaultdict(list)
+    nhay_diem = defaultdict(list)
+    thu_tu_doc = defaultdict(list)
+
+    clip_frames = defaultdict(list)
+    skip_jump = set()
+    for (clip, frame), pts in L["diem"].items():
+        clip_frames[clip].append((frame, pts))
+        fr = frame_info.get((clip, frame))
+
+        # Tránh cờ nhầm nhay_diem khi frame đó đã bị đảo trái/phải
+        by_pid = {int(p["point_id"]): p for p in pts}
+        mt = _mean_xy([by_pid[i] for i in SKELETON["mattrai"] if i in by_pid])
+        mp = _mean_xy([by_pid[i] for i in SKELETON["matphai"] if i in by_pid])
+        lmt = _mean_xy([by_pid[i] for i in SKELETON["longmaytrai"] if i in by_pid])
+        lmp = _mean_xy([by_pid[i] for i in SKELETON["longmayphai"] if i in by_pid])
+        if (mt and mp and mt[0] >= mp[0]) or (lmt and lmp and lmt[0] >= lmp[0]):
+            skip_jump.add((clip, frame))
+
+        # 1. Điểm không outside nằm ngoài hộp mặt
+        if fr and fr["face_x1"] != "" and fr["face_y1"] != "" and fr["face_x2"] != "" and fr["face_y2"] != "":
+            x1, y1 = float(fr["face_x1"]), float(fr["face_y1"])
+            x2, y2 = float(fr["face_x2"]), float(fr["face_y2"])
+            if any(p["outside"] != "1" and p["x"] != "" and p["y"] != ""
+                   and not (x1 <= float(p["x"]) <= x2 and y1 <= float(p["y"]) <= y2)
+                   for p in pts):
+                ngoai_hop[clip].append(frame)
+                skip_jump.add((clip, frame))
+
+        # 3. Thứ tự dọc mắt < mũi < miệng
+        eyes_c = _mean_xy([by_pid[i] for i in SKELETON["mattrai"] + SKELETON["matphai"] if i in by_pid])
+        nose_c = _mean_xy([by_pid[i] for i in SKELETON["songmui"] if i in by_pid])
+        mouth_c = _mean_xy([by_pid[i] for i in SKELETON["moingoai"] + SKELETON["moitrong"] if i in by_pid])
+        if eyes_c and nose_c and mouth_c and not (eyes_c[1] < nose_c[1] < mouth_c[1]):
+            thu_tu_doc[clip].append(frame)
+
+    # 2. Tâm skeleton nhảy > 10% bề rộng mặt giữa hai frame liên tiếp
+    for clip, items in clip_frames.items():
+        items.sort(key=lambda x: x[0])
+        prev_frame = None
+        prev_centroids = {}
+        for frame, pts in items:
+            by_pid = {int(p["point_id"]): p for p in pts}
+            curr_centroids = {
+                sk: _mean_xy([by_pid[i] for i in pids if i in by_pid])
+                for sk, pids in SKELETON.items()
+            }
+            fr = frame_info.get((clip, frame))
+            if (prev_frame is not None and frame - prev_frame == 1
+                    and (clip, prev_frame) not in skip_jump and (clip, frame) not in skip_jump
+                    and fr and fr["face_x1"] != "" and fr["face_x2"] != ""):
+                w = float(fr["face_x2"]) - float(fr["face_x1"])
+                if w > 0:
+                    for sk, c_curr in curr_centroids.items():
+                        c_prev = prev_centroids.get(sk)
+                        if c_curr and c_prev and math.hypot(c_curr[0] - c_prev[0], c_curr[1] - c_prev[1]) > 0.10 * w:
+                            nhay_diem[clip].append(frame)
+                            break
+            prev_frame = frame
+            prev_centroids = curr_centroids
+
+    _emit_dms_ranges(ngoai_hop, "diem_ngoai_hop", "tb", "Bài 3", "Điểm landmark nằm ngoài hộp mặt")
+    _emit_dms_ranges(nhay_diem, "nhay_diem", "tb", "Bài 3", "Tâm skeleton nhảy > 10% bề rộng mặt")
+    _emit_dms_ranges(thu_tu_doc, "thu_tu_doc", "thap", "Bài 3", "Thứ tự dọc mắt < mũi < miệng bị đảo")
 
 # =====================================================================
 def main():
