@@ -70,8 +70,19 @@
 
 - Kiểm tay ít nhất 20 cờ, gồm toàn bộ cờ OMS mức cao do script nhóm tạo; phân bổ thêm nếu 20 cờ chưa bao phủ đủ.
 - Mỗi thành viên ghi bằng chứng và kết luận cho cờ mình nhận, đồng thời kiểm chéo phần được giao.
-- Mỗi người gửi lead phần code, kết quả chạy và danh sách issue thuộc phần mình; khi cùng sửa src/kiem_cabin.py, chỉ sửa hàm được giao và thống nhất trước nếu cần đổi hàm dùng chung.
+- Mỗi người push thẳng nhánh main, chỉ stage thư mục ban-giao/<MSSV>/ của mình. Quy trình và tên tệp xem ban-giao/README.md. Thành viên bàn giao hàm TODO trong todo.py; lead tích hợp vào src/kiem_cabin.py, tệp kết quả và báo cáo chung.
 - Issue phải điền đủ các cột theo mau/issue_list.csv, dùng mã không trùng; người lead thống nhất mã khi tổng hợp. Cờ hồ sơ dùng bảng/khóa dòng/cột, cờ DMS/OMS dùng clip/frame hoặc image/annotation ID cùng ảnh hay tọa độ.
 - Kiểm tay là xác nhận cờ, không sửa dữ liệu đầu vào của bài; đề xuất việc cần làm trong issue. Không kết luận lỗi thật chỉ từ kết quả script.
 - Mỗi thành viên viết report/team/<MSSV>_<HoTen>.md, tự nộp URL fork trên LMS và nộp riêng Ô 5 theo SUBMISSION.md.
 - Giữ Ô 5 trong local/, không đưa lên Git.
+
+## Thư mục bàn giao trên main
+
+| Thành viên | Thư mục | Hàm cần bàn giao |
+| --- | --- | --- |
+| Vũ Hoàng Nam | ban-giao/2A202603268/ | TODO-1/2 và prompt_ai.md |
+| Lê Văn Khởi | ban-giao/2A202603290/ | TODO-3/4/5 |
+| Hoàng Quốc Mạnh | ban-giao/2A202603219/ | TODO-7 |
+| Vũ Tiến Vinh | ban-giao/2A202603269/ | TODO-6 |
+
+Lead chuyển báo cáo cá nhân từ thư mục bàn giao sang report/team/<MSSV>_<HoTen>.md khi tích hợp, bảo đảm đúng cấu trúc nộp của SUBMISSION.md.
