@@ -31,6 +31,18 @@ hoso,P002,split,ro_ri_nguoi,cao,Ô 1,P002 có clip ở cả train và test
 hoso,ma_tran,khau_trang|dem_ir,o_thieu,tb,Ô 3,ô khau_trang×dem_ir: 7 clip thật < mục tiêu 10
 hoso,ma_tran,khau_trang|nang_gat,o_thieu,tb,Ô 3,ô khau_trang×nang_gat: 0 clip thật < mục tiêu 10
 hoso,ma_tran,khau_trang|ham,o_thieu,tb,Ô 3,ô khau_trang×ham: 8 clip thật < mục tiêu 10
+dms,cab_1001,286-348,su_kien_vs_frame,cao,DMS,dòng 3: yawn chỉ có 3/63 frame mouth=yawn
+dms,cab_1001,226-288,frame_thieu_su_kien,cao,DMS,"mouth=yawn liên tục 63 frame, sự kiện yawn chỉ phủ 3"
+dms,cab_1002,120-269,frame_thieu_su_kien,cao,DMS,"gaze=phone liên tục 150 frame, sự kiện phone chỉ phủ 0"
+dms,cab_1003,230-277,frame_thieu_su_kien,cao,DMS,"eye=closed liên tục 48 frame, sự kiện eyes_closed chỉ phủ 0"
+dms,cab_1004,70-109,su_kien_vs_frame,cao,DMS,dòng 6: eyes_closed có 18/40 frame eye=open
+dms,cab_1004,300-304,gia_tri_khong_hop_le,cao,DMS,"cột gaze ngoài ['road', 'mirror', 'cluster', 'side', 'phone']"
+dms,cab_1005,141-146,su_kien_vs_frame,cao,DMS,dòng 8: eyes_closed có 1/6 frame eye=open
+dms,cab_1007,156-194,su_kien_vs_frame,cao,DMS,dòng 10: eyes_closed có 6/39 frame eye=open
+dms,cab_1007,156-185,chong_lan,cao,DMS,eyes_closed chồng lấn: dòng 9 (150-185) và 10 (156-194)
+dms,cab_1003,154-171,ear_vs_nhan,cao,DMS×Bài 3,"mattrai: EAR < 45% mức mở (0.094), 18 frame"
+dms,cab_1004,92-109,ear_vs_nhan,cao,DMS×Bài 3,"mattrai: EAR < 45% mức mở (0.134), 18 frame"
+dms,cab_1004,92-109,ear_vs_nhan,cao,DMS×Bài 3,"matphai: EAR < 45% mức mở (0.136), 18 frame"
 oms,17,ann=117,thieu_mat_na,cao,Bài 2,ghế S2 belt=fastened nhưng thiếu mặt nạ diagonal
 oms,19,ann=131;132,mat_na_trung,cao,Bài 2,mặt nạ #131 và #132 trùng 92% mặt nạ nhỏ hơn
 oms,21,ann=146;145,mat_na_phu_tay,cao,Bài 2,mặt nạ #146 phủ cổ tay [10] của person #145
@@ -40,6 +52,10 @@ oms,23,ann=160,pose_dao_lr,cao,Bài 4,"đảo L/R theo ảnh tại vai, hông (x
 oms,26,ann=180,pose_occ_out,cao,Bài 4,điểm [14] vừa occluded=1 vừa outside=1
 oms,28,ann=194,pose_thieu_scope,tb,Bài 4,chỉ 5/17 điểm Visible (còn mốc đầu) nhưng thiếu UNCERTAIN_SCOPE
 oms,31,ann=206,thieu_pose,cao,Bài 4,person #206 không có skeleton pose
+dms,cab_1003,,lech_kich_ban,tb,DMS×Kịch bản,"DMS-03: kỳ vọng {'eyes_closed': 2}, thực tế {'eyes_closed': 1}"
+dms,cab_1005,,lech_kich_ban,tb,DMS×Kịch bản,"DMS-05: kỳ vọng {}, thực tế {'eyes_closed': 1}"
+dms,cab_1007,,lech_kich_ban,tb,DMS×Kịch bản,"DMS-07: kỳ vọng {'eyes_closed': 1}, thực tế {'eyes_closed': 2}"
+dms,cab_1008,125-175,mar_vs_nhan,tb,DMS×Bài 3,MAR > 0.55 liên tục 51 frame nhưng mouth != yawn
 oms,3,ann=18,seat_theo_hong,tb,Bài 1 × Bài 4,"trung điểm hông (640,319) ở S4, nhưng seat=S5"
 oms,10,ann=63,ghe_tre_khong_tre,thap,Bài 1,child_seat #63 (S3) không có person child (ghế trống hay thiếu nhãn?)
 oms,15,ann=107,seat_theo_hong,tb,Bài 1 × Bài 4,"trung điểm hông (638,320) ở S4, nhưng seat=S5"
