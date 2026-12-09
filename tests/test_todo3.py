@@ -39,9 +39,12 @@ class EventFrameTest(unittest.TestCase):
             r["gaze"] = "road"
         self.assertTrue(any(f["quy_tac"] == "su_kien_vs_frame" for f in
                             self.check_flags(phone, [event("phone", 0, 29)])))
-        opened = self.check_flags(frames(3), [event("eyes_closed", 0, 2)])
+        opened_rows = frames(16, eye="closed")
+        for r in opened_rows[10:13]:
+            r["eye"] = "open"
+        opened = self.check_flags(opened_rows, [event("eyes_closed", 0, 15)])
         self.assertEqual([(f["quy_tac"], f["vi_tri"]) for f in opened],
-                         [("su_kien_vs_frame", "0-2")])
+                         [("su_kien_vs_frame", "10-12")])
 
     def test_missing_events_and_half_coverage(self):
         for kind, labels, count in [("eyes_closed", {"eye": "closed"}, 16),
@@ -70,6 +73,44 @@ class EventFrameTest(unittest.TestCase):
         del rows[15]
         flags = self.check_flags(rows, [event("phone", 0, 30)])
         self.assertFalse(any(f["quy_tac"] in {"frame_thieu_su_kien", "su_kien_vs_frame"} for f in flags))
+
+    def test_inverted_event_does_not_flag_missing_event(self):
+        rows = frames(40, gaze="phone")
+        flags = self.check_flags(rows, [event("phone", 39, 0)])
+        self.assertFalse(any(f["quy_tac"] == "frame_thieu_su_kien" for f in flags))
+
+    def test_short_blink_event_does_not_double_flag_su_kien_vs_frame(self):
+        rows = frames(10, eye="open")
+        for i in range(2, 7):
+            rows[i]["eye"] = "closed"
+        flags = self.check_flags(rows, [event("eyes_closed", 2, 7)])
+        self.assertFalse(any(f["quy_tac"] == "su_kien_vs_frame" for f in flags))
+
+    def test_overlapping_duplicate_event_does_not_double_flag_su_kien_vs_frame(self):
+        rows = frames(50, eye="open")
+        for i in range(10, 30):
+            rows[i]["eye"] = "closed"
+        flags = self.check_flags(rows, [event("eyes_closed", 10, 29, 1),
+                                        event("eyes_closed", 15, 35, 2)])
+        self.assertEqual([(f["quy_tac"], f["vi_tri"]) for f in flags],
+                         [("chong_lan", "15-29")])
+
+    def test_cab_l01_todo3_zero_false_positives(self):
+        import cham_report as grade
+
+        root = Path(__file__).resolve().parents[1]
+        lot = qc.nap_lo(str(root / "luyen" / "CAB-L01"))
+        with patch.object(qc, "FLAGS", []):
+            qc.dms_bang_su_kien(lot)
+            qc.todo3_dms_su_kien_vs_frame(lot)
+            dms_flags = list(qc.FLAGS)
+        truth = [r for r in grade.doc_bang(root / "luyen" / "dap_an_CAB-L01.csv", grade.COT_DAP_AN)
+                 if r["phan"] == "dms"]
+        _, _, _, _, dung, nham, nham_bay, nham_khac, _ = grade.cham(dms_flags, truth)
+        self.assertEqual(dung[grade.BAT_BUOC], 5)
+        self.assertEqual(nham[grade.BAT_BUOC], 0)
+        self.assertEqual(dict(nham_bay), {})
+        self.assertEqual(sum(nham_khac.values()), 0)
 
 
 if __name__ == "__main__":
