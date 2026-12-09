@@ -140,7 +140,32 @@ def todo1_hoso_phieu(L):
       nguoi_tick = nguoi_tham_gia (tự nguyện), trang_thai khác da_rut.
     Gợi ý: báo theo từng file của manifest, doi_tuong = tên file.
     """
-    pass
+    o_tick = ("muc_dich", "du_lieu", "thoi_han", "rut_lai", "lien_he", "don_vi")
+    for r in L["manifest"]:
+        if r.get("source") != "real":
+            continue
+        f, cid, pid = r["file"], r.get("consent_id", ""), r.get("person_id", "")
+        if not cid:
+            flag("hoso", f, "consent_id", "thieu_phieu", "cao", "Ô 2", "THIEU PHIEU")
+            continue
+        phieu = L["phieu"].get(cid)
+        if not phieu:
+            flag("hoso", f, "consent_id", "phieu_khong_ton_tai", "cao", "Ô 2", f"phiếu {cid} không tồn tại")
+            continue
+        if phieu.get("person_id") != pid:
+            flag("hoso", f, "consent_id", "phieu_sai_nguoi", "cao", "Ô 2",
+                 f"phiếu {cid} của {phieu.get('person_id')}, manifest ghi {pid}")
+            continue
+        ly_do = []
+        thieu_muc = [k for k in o_tick if phieu.get(k) != "1"]
+        if thieu_muc:
+            ly_do.append("thiếu tick " + ",".join(thieu_muc))
+        if phieu.get("nguoi_tick") != "nguoi_tham_gia":
+            ly_do.append(f"nguoi_tick={phieu.get('nguoi_tick')}")
+        if phieu.get("trang_thai") == "da_rut":
+            ly_do.append("trang_thai=da_rut")
+        if ly_do:
+            flag("hoso", f, "consent_id", "phieu_khong_hop_le", "cao", "Ô 2", f"phiếu {cid}: " + "; ".join(ly_do))
 
 def todo2_hoso_chia_tap_ma_tran(L):
     """TODO-2 (Ô 1, Ô 3).
@@ -149,7 +174,32 @@ def todo2_hoso_chia_tap_ma_tran(L):
     b) Ma trận phủ: đếm clip THẬT theo (phu_kien của người, light). Phụ kiện lấy từ nguoi_tham_gia.csv
        qua person_id. Ô nào < muc_tieu.json["muc_tieu_moi_o"] -> flag("hoso", "ma_tran", "kinh|ham", "o_thieu", ...).
     """
-    pass
+    tap_nguoi = defaultdict(set)
+    dem = Counter()
+    for r in L["manifest"]:
+        f = r["file"]
+        sp = L["chia_tap"].get(f, "")
+        src = r.get("source", "")
+        if src != "real" and sp == "test":
+            flag("hoso", f, "split", "synth_trong_test", "cao", "Ô 1", f"source={src} nằm ở test")
+        pid = r.get("person_id", "")
+        if src == "real" and pid:
+            if sp in ("train", "test"):
+                tap_nguoi[pid].add(sp)
+            pk = L["nguoi"].get(pid, {}).get("phu_kien", "")
+            lg = r.get("light", "")
+            if pk and lg:
+                dem[(pk, lg)] += 1
+    for pid, sps in sorted(tap_nguoi.items()):
+        if "train" in sps and "test" in sps:
+            flag("hoso", pid, "split", "ro_ri_nguoi", "cao", "Ô 1", f"{pid} có clip ở cả train và test")
+    mt = L["muc_tieu"]
+    nguong = mt["muc_tieu_moi_o"]
+    for pk in mt["hang"]:
+        for lg in mt["cot"]:
+            if dem[(pk, lg)] < nguong:
+                flag("hoso", "ma_tran", f"{pk}|{lg}", "o_thieu", "tb", "Ô 3",
+                     f"ô {pk}×{lg}: {dem[(pk, lg)]} clip thật < mục tiêu {nguong}")
 
 def todo3_dms_su_kien_vs_frame(L):
     """TODO-3 (DMS). Đối chiếu hai chiều giữa events.csv và nhãn từng frame:
@@ -231,7 +281,7 @@ def main():
     ap.add_argument("lo"); ap.add_argument("--out", default="report.csv")
     a = ap.parse_args()
     L = nap_lo(a.lo)
-    for fn in (hoso_danh_tinh_co_ban, hoso_thieu_phieu_co_ban, dms_bang_su_kien, oms_bai1_co_ban,
+    for fn in (hoso_danh_tinh_co_ban, dms_bang_su_kien, oms_bai1_co_ban,
                todo1_hoso_phieu, todo2_hoso_chia_tap_ma_tran, todo3_dms_su_kien_vs_frame, todo4_dms_ear,
                todo5_bai3_cau_truc, todo6_bai2_mat_na, todo7_bai4_pose,
                tuychon_danh_tinh_nang_cao, tuychon_dms_mar_kich_ban, tuychon_oms_nang_cao, tuychon_bai3_vi_tri):
