@@ -480,10 +480,202 @@ def tuychon_oms_nang_cao(L):
     child_seat không có trẻ -> ứng viên 'ghế trống hay thiếu nhãn trẻ' (mức thấp, phải mở ảnh)."""
     pass
 
+
 def tuychon_bai3_vi_tri(L):
-    """(+) điểm ngoài hộp mặt; skeleton nhảy > 10% bề rộng mặt giữa hai frame;
-    thứ tự dọc mắt < mũi < miệng (mức thấp: mặt ngửa với camera táp-lô là hợp lệ)."""
-    pass
+    """QC nang cao Facial Landmark: bbox, jump, vertical order."""
+
+    loi = defaultdict(list)
+
+    # Index bounding box theo clip va frame
+    bbox = {}
+
+    for clip, rows in L["frames"].items():
+        for r in rows:
+            try:
+                x1 = float(r["face_x1"])
+                y1 = float(r["face_y1"])
+                x2 = float(r["face_x2"])
+                y2 = float(r["face_y2"])
+
+                if not all(math.isfinite(v) for v in (x1, y1, x2, y2)):
+                    continue
+
+                if x2 > x1 and y2 > y1:
+                    bbox[(clip, int(r["frame"]))] = (
+                        x1, y1, x2, y2
+                    )
+            except (ValueError, TypeError, KeyError):
+                continue
+
+    truoc = {}
+
+
+    def cap_bi_dao(diem, trai, phai):
+        xs_trai = [
+            diem[pid][0]
+            for pid in SKELETON[trai]
+            if pid in diem
+        ]
+
+        xs_phai = [
+            diem[pid][0]
+            for pid in SKELETON[phai]
+            if pid in diem
+        ]
+
+        if not xs_trai or not xs_phai:
+            return False
+
+        return statistics.mean(xs_trai) >= statistics.mean(xs_phai)
+
+
+    cap_lr = {
+        "mattrai": ("mattrai", "matphai"),
+        "matphai": ("mattrai", "matphai"),
+        "longmaytrai": ("longmaytrai", "longmayphai"),
+        "longmayphai": ("longmaytrai", "longmayphai"),
+    }
+
+    for clip, frame in sorted(list(L["diem"].keys())):
+
+        key = (clip, frame)
+
+        if key not in bbox:
+            continue
+
+        x1, y1, x2, y2 = bbox[key]
+        width = x2 - x1
+
+        cx = (x1 + x2) / 2
+        cy = (y1 + y2) / 2
+
+        diem = diem_dung_duoc(L, clip, frame)
+
+        diem = {
+            pid: (x, y)
+            for pid, (x, y) in diem.items()
+            if math.isfinite(x) and math.isfinite(y)
+        }
+
+        # RULE 1: Diem nam ngoai bounding box
+        if any(
+            not (x1 <= x <= x2 and y1 <= y <= y2)
+            for x, y in diem.values()
+        ):
+            loi[(clip, "diem_ngoai_hop")].append(frame)
+
+        # Chi dung diem visible, khong trung ID
+        rows = L["diem"][key]
+        ids = Counter(int(p["point_id"]) for p in rows)
+
+        visible = {
+            int(p["point_id"])
+            for p in rows
+            if p["occluded"] == "0"
+            and p["outside"] == "0"
+            and ids[int(p["point_id"])] == 1
+        }
+
+        relative = {
+            pid: (x - cx, y - cy)
+            for pid, (x, y) in diem.items()
+            if pid in visible
+        }
+
+        # RULE 2: Skeleton nhay > 10% be rong mat
+        if clip in truoc:
+            f_prev, prev = truoc[clip]
+
+            if frame == f_prev + 1:
+
+                for ten, point_ids in SKELETON.items():
+
+                    # Skip LR-corrupted skeleton comparisons
+                    if ten in cap_lr:
+                        trai, phai = cap_lr[ten]
+
+                        if (
+                            cap_bi_dao(prev, trai, phai)
+                            or cap_bi_dao(relative, trai, phai)
+                        ):
+                            continue
+
+                    common = [
+                        pid for pid in point_ids
+                        if pid in prev and pid in relative
+                    ]
+
+                    # Can toi thieu nua so diem cua skeleton
+                    if len(common) * 2 < len(point_ids):
+                        continue
+
+                    dx = statistics.mean(
+                        relative[pid][0] - prev[pid][0]
+                        for pid in common
+                    )
+
+                    dy = statistics.mean(
+                        relative[pid][1] - prev[pid][1]
+                        for pid in common
+                    )
+
+                    distance = math.hypot(dx, dy)
+
+                    if distance > 0.10 * width:
+                        loi[(clip, "nhay_diem")].append(frame)
+                        break
+
+        truoc[clip] = (frame, relative)
+
+        # RULE 3: Thu tu doc mat - mui - mieng
+        def mean_y(point_ids):
+            ys = [
+                diem[pid][1]
+                for pid in point_ids
+                if pid in diem and pid in visible
+            ]
+            return statistics.mean(ys) if ys else None
+
+        y_eye = mean_y(
+            SKELETON["mattrai"] + SKELETON["matphai"]
+        )
+
+        y_nose = mean_y(SKELETON["songmui"])
+        y_mouth = mean_y(SKELETON["moingoai"])
+
+        if None not in (y_eye, y_nose, y_mouth):
+
+            if not (y_eye < y_nose < y_mouth):
+                loi[(clip, "thu_tu_doc")].append(frame)
+
+    # Gop frame va xuat report
+    config = {
+        "diem_ngoai_hop": (
+            "tb", "Landmark nam ngoai hop mat"
+        ),
+        "nhay_diem": (
+            "tb", "Skeleton nhay qua 10% be rong mat"
+        ),
+        "thu_tu_doc": (
+            "thap", "Nghi van sai thu tu mat-mui-mieng"
+        ),
+    }
+
+    for (clip, quy_tac), frames in sorted(loi.items()):
+
+        muc, chi_tiet = config[quy_tac]
+
+        for start, end in gop_frame(frames):
+            flag(
+                "dms",
+                clip,
+                f"{start}-{end}",
+                quy_tac,
+                muc,
+                "Bài 3",
+                chi_tiet,
+            )
+
 
 # =====================================================================
 def main():
