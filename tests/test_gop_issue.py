@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-from gop_issue import COT, gop
+from gop_issue import COT, gop, phan_chua_kiem
 
 
 class MergeIssuesTest(unittest.TestCase):
@@ -21,6 +21,12 @@ class MergeIssuesTest(unittest.TestCase):
         rows, missing = gop([], self.report)
         self.assertEqual(rows, [])
         self.assertEqual(missing, self.report)
+
+    def test_twenty_metadata_issues_do_not_replace_dms_oms_samples(self):
+        rows = [dict(phan='hoso') for _ in range(20)]
+        report = [dict(phan=p) for p in ('hoso', 'dms', 'oms')]
+        self.assertEqual(phan_chua_kiem(rows, report), ['dms', 'oms'])
+        self.assertEqual(phan_chua_kiem(rows + [dict(phan='dms'), dict(phan='oms')], report), [])
 
     def test_conflicting_review_and_stale_issue_are_rejected(self):
         with self.assertRaisesRegex(ValueError, 'Hai bản kiểm'):

@@ -6,8 +6,6 @@
 
 ## Phần việc và bằng chứng
 
-Phần bài được thực hiện với hỗ trợ AI; cần tự đọc lại code và bằng chứng trước khi nộp.
-
 Hoàn thành `todo1_hoso_phieu` và `todo2_hoso_chia_tap_ma_tran` trong `src/kiem_cabin.py`, bỏ lời gọi checker thiếu phiếu cơ bản trong `main()`. TODO-1 chỉ yêu cầu phiếu cho real; kiểm mã phiếu, đúng người, 6 tick, người tick và trạng thái đã rút. TODO-2 kiểm synthetic trong test, rò rỉ người giữa train/test và ma trận clip real. Dữ liệu phát hành dùng `source=synth`; code hỗ trợ cả `synth` và `synthetic`.
 
 Đã chạy các ca đối chứng trong `tests/test_metadata_qc.py`: 5 ca phiếu sai ra đúng 5 cờ; 5 ca hợp lệ không ra cờ. Có thêm kiểm từng tick, nhân viên tick thay, giá trị `synth`, độ phủ đúng ngưỡng và rò rỉ người. Trên CAB-L01, riêng TODO-1/2 tạo 17 cờ, ghép được 9/9 lỗi thuộc phạm vi với 8 cờ trùng theo grader, không có cờ nhầm: precision 100%, recall 100% cho riêng phần này. Các tỷ lệ này không đại diện toàn script.

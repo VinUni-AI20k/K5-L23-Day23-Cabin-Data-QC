@@ -2,6 +2,7 @@
 
 python src/gop_issue.py ket-qua/issue_quang.csv ket-qua/issue_huong.csv --report ket-qua/report_CAB-B01.csv --out ket-qua/issue_list.csv
 Không tạo quyết định kiểm tay từ cờ máy. Thoát 1 nếu hồ sơ còn thiếu.
+Ngoài đủ 20 issue và OMS cao, phải có mẫu mỗi phần có cờ trong report.
 """
 import argparse
 import csv
@@ -42,13 +43,19 @@ def gop(bangs, report):
     return out, missing
 
 
+def phan_chua_kiem(rows, report):
+    return sorted({r["phan"] for r in report} - {r["phan"] for r in rows})
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("inputs", nargs="+")
     ap.add_argument("--report", required=True)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
-    rows, missing = gop([doc(p) for p in a.inputs], doc(a.report))
+    report = doc(a.report)
+    rows, missing = gop([doc(p) for p in a.inputs], report)
+    thieu_phan = phan_chua_kiem(rows, report)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     with open(a.out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COT)
@@ -59,7 +66,9 @@ def main():
         print(f"Còn thiếu {20 - len(rows)} issue để đủ 20")
     for r in missing:
         print("CHƯA KIỂM OMS CAO:", r["doi_tuong"], r["vi_tri"], r["quy_tac"])
-    raise SystemExit(1 if missing or len(rows) < 20 else 0)
+    for phan in thieu_phan:
+        print("CHƯA CÓ MẪU XÁC NHẬN:", phan)
+    raise SystemExit(1 if missing or thieu_phan or len(rows) < 20 else 0)
 
 
 if __name__ == "__main__":

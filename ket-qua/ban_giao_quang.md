@@ -25,8 +25,10 @@ python -X utf8 src/kiem_cabin.py lo/CAB-B01 --out ket-qua/report_CAB-B01.csv
 python -X utf8 src/gop_issue.py ket-qua/issue_quang.csv ket-qua/issue_huong.csv ket-qua/issue_hung.csv ket-qua/issue_trai.csv --report ket-qua/report_CAB-B01.csv --out ket-qua/issue_list.csv
 ```
 
-Chỉ đưa vào lệnh những CSV thực sự đã có. `gop_issue.py` thoát 1 nếu chưa đủ 20 issue hoặc thiếu OMS cao; không tự xác nhận issue. Khóa gộp là phần + đối tượng + vị trí + quy tắc; ID annotation được chuẩn hóa thứ tự. Hai kết quả kiểm khác nhau cho cùng cờ sẽ bị từ chối để nhóm đối chiếu. Mã issue được đánh lại sau mỗi lần gộp; Ô 4 chỉ dẫn mã sau khi chốt danh sách.
+Chỉ đưa vào lệnh những CSV thực sự đã có. `gop_issue.py` thoát 1 nếu chưa đủ 20 issue, thiếu OMS cao hoặc chưa có mẫu ở một phần có cờ trong report; không tự xác nhận issue. Khóa gộp là phần + đối tượng + vị trí + quy tắc; ID annotation được chuẩn hóa thứ tự. Hai kết quả kiểm khác nhau cho cùng cờ sẽ bị từ chối để nhóm đối chiếu. Mã issue được đánh lại sau mỗi lần gộp; Ô 4 chỉ dẫn mã sau khi chốt danh sách.
 
 Hiện còn 3 OMS cao chưa kiểm: ảnh 3 `ann=15;18`, ảnh 9 `ann=51`, ảnh 12 `ann=85`. Đây chỉ là danh sách của snapshot hiện tại; code mới có thể sinh thêm cờ.
 
-Chưa commit/push, chưa thay trạng thái bảng web, chưa nộp LMS, chưa chốt quyết định lô. Giữ nguyên mọi tệp dữ liệu đầu vào.
+Lần rà soát bổ sung: 18 bài kiểm thử đều đạt. Công cụ gộp trả mã 1 đúng dự kiến vì còn thiếu 3 OMS cao và chưa có mẫu DMS/OMS. Không xem 24 issue hồ sơ là hoàn thành yêu cầu issue list của cả nhóm. Repo hiện chỉ có `main` và `Quang`; chưa có kết quả các nhánh khác để tích hợp.
+
+Đã commit và push phần bài lên nhánh `Quang` của repo nhóm. Chưa thay trạng thái bảng web, chưa nộp LMS, chưa chốt quyết định lô. Giữ nguyên mọi tệp dữ liệu đầu vào.
