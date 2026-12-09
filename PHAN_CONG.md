@@ -10,7 +10,7 @@ Tài liệu phân chia chi tiết công việc cho **4 thành viên** thực hi�
 
 | Thành viên | Vai trò chính | Code trong `src/kiem_cabin.py` | Hồ sơ & Báo cáo nhóm | Kiểm chéo |
 | :--- | :--- | :--- | :--- | :--- |
-| **Thành viên 1 (Leader)** | Setup, Hồ sơ & Tổng hợp | **TODO-1**, **TODO-2** (+ Tuỳ chọn: Danh tính nâng cao) | Điền `TEAM.md`, chạy `cham_report.py`, tổng hợp Ô 4 (`report/team/group_report.md`), soát fork & push | Thành viên 2 |
+| **Thành viên 1 (Leader): Nguyễn Hữu Đăng (`2A202603300`)** | Setup, Hồ sơ & Tổng hợp | **TODO-1**, **TODO-2** (+ Tuỳ chọn: Danh tính nâng cao) | Điền `TEAM.md`, chạy `cham_report.py`, tổng hợp Ô 4 (`report/team/group_report.md`), soát fork & push | Thành viên 2 |
 | **Thành viên 2** | Chuyên trách DMS (Sự kiện & EAR) | **TODO-3**, **TODO-4** (+ Tuỳ chọn: MAR / Kịch bản) | Xác nhận **5–6 cờ DMS** trên `CAB-B01` (dùng `xem.py ear` / `xem.py dms`) + điền `ket-qua/issue_list.csv` | Thành viên 1 |
 | **Thành viên 3** | Chuyên trách Điểm mặt & AI Prompt | **TODO-5** (+ Tuỳ chọn: Vị trí Bài 3) | Viết `ket-qua/prompt_ai.md` (prompt + 5 ca sai + 5 ca đúng) & xác nhận **4–5 cờ Bài 3** | Thành viên 4 |
 | **Thành viên 4** | Chuyên trách OMS (Mặt nạ & Pose) | **TODO-6**, **TODO-7** (+ Tuỳ chọn: OMS nâng cao) | Xác nhận **toàn bộ cờ OMS mức `cao`** + mẫu OMS khác (dùng `xem.py oms`), điền `ket-qua/issue_list.csv` | Thành viên 3 |
@@ -19,7 +19,7 @@ Tài liệu phân chia chi tiết công việc cho **4 thành viên** thực hi�
 
 ## 2. Chi tiết công việc từng thành viên
 
-### Thành viên 1 — Hồ sơ (`hoso`) & Điều phối tích hợp
+### Thành viên 1 — Nguyễn Hữu Đăng (`2A202603300`) — Hồ sơ (`hoso`) & Điều phối tích hợp
 - **Setup & Tích hợp:**
   - Cập nhật [TEAM.md](TEAM.md) (tên nhóm, lớp, URL fork public, MSSV, phân công).
   - Sau khi hoàn thành TODO-1, nhớ **bỏ lời gọi `hoso_thieu_phieu_co_ban`** trong `main()` của [src/kiem_cabin.py](src/kiem_cabin.py).
