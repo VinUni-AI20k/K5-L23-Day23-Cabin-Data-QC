@@ -25,7 +25,8 @@ Theo phân công trong `TEAM.md` (người kiểm chéo: Lê Tuấn Khôi), tôi
 4. **Prompt AI và soát hồ sơ nộp**:
    - Hoàn thiện `ket-qua/prompt_ai.md` đủ 4 phần theo `mau/prompt_ai.md`, kèm kết quả thực nghiệm 5 ca sai cố ý (5/5 cờ) và 5 ca đúng hợp lệ (0/5 cờ) cho cả `todo1_hoso_phieu` và `tuychon_danh_tinh_nang_cao`, nêu rõ các chỗ đã chỉnh sau khi AI sinh mã và giới hạn của regex.
    - Cập nhật thông tin nhóm trên `TEAM.md` và lập `local/tu_cham_2A202603073.csv` để nộp riêng Ô 5 trên LMS.
-   - Danh mục cần soát lại trước hạn nộp sau khi đồng đội ghép phần việc: ghép TODO-3..TODO-7 vào `src/kiem_cabin.py`, chạy lại `ket-qua/report_CAB-B01.csv`, bổ sung đủ cờ OMS mức `cao` và mẫu DMS vào `ket-qua/issue_list.csv` (từ `I-019` trở đi), chốt Ô 4 trong `report/team/group_report.md` và thu đủ 5 báo cáo cá nhân trong `report/team/`.
+   - **Kiểm chéo TODO-3 cho Lê Tuấn Khôi (`2A202603024`)**: rà soát PR #2 (`0155536`) trên `CAB-L01` và `CAB-B01`, phát hiện và sửa 3 lỗi cờ nhầm (sự kiện đảo `start > end` ở `cab_9003`/`cab_1002` gây `frame_thieu_su_kien`, sự kiện chớp mắt quá ngắn ở `cab_9004`/`cab_1005` gây `su_kien_vs_frame`, và sự kiện chồng lấn trùng lặp ở `cab_1007` gây `su_kien_vs_frame`), đưa Precision trên `CAB-L01` từ `90,5%` về lại `100,0%` (Recall `73,1%`, `33/40` điểm hiện tại), đồng thời bổ sung test hồi quy trong `tests/test_todo3.py` và đồng bộ lại `ket-qua/report_CAB-B01.csv`.
+   - Danh mục cần soát lại trước hạn nộp sau khi đồng đội ghép phần việc: ghép TODO-4..TODO-7 vào `src/kiem_cabin.py`, chạy lại `ket-qua/report_CAB-B01.csv`, bổ sung đủ cờ OMS mức `cao` và mẫu DMS vào `ket-qua/issue_list.csv` (từ `I-019` trở đi), chốt Ô 4 trong `report/team/group_report.md` và thu đủ 5 báo cáo cá nhân trong `report/team/`.
 
 ## Điều rút ra
 

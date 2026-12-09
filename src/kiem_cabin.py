@@ -232,9 +232,15 @@ def todo3_dms_su_kien_vs_frame(L):
         frames = {int(r["frame"]): r for r in L["frames"].get(clip, [])}
         events = L["events"].get(clip, [])
         hop_le = defaultdict(list)
+        khoang_phu = defaultdict(list)
         for e in events:
             start, end, ten = int(e["start"]), int(e["end"]), e["event"]
-            if start <= end and ten in nhan_su_kien:
+            if ten not in nhan_su_kien:
+                continue
+            # Sự kiện đảo start/end đã được dms_bang_su_kien báo end_nho_hon_start;
+            # vẫn chuẩn hoá khoảng để không báo nhầm frame_thieu_su_kien.
+            khoang_phu[ten].append((min(start, end), max(start, end)))
+            if start <= end:
                 hop_le[ten].append((start, end, e))
 
         for cot, gia_tri in GIA_TRI.items():
@@ -245,12 +251,21 @@ def todo3_dms_su_kien_vs_frame(L):
 
         for ten, (cot, gia_tri, toi_thieu) in nhan_su_kien.items():
             ds = sorted(hop_le[ten], key=lambda x: (x[0], x[1]))
+            bi_chong = set()
             for i, (start, end, e) in enumerate(ds):
-                for start2, end2, e2 in ds[i + 1:]:
+                for j, (start2, end2, e2) in enumerate(ds[i + 1:], start=i + 1):
                     if start2 > end:
                         break
                     flag("dms", clip, f"{start2}-{min(end, end2)}", "chong_lan", "cao", "DMS",
                          f"{ten}: dòng {e['row']} và {e2['row']} chồng lấn")
+                    if end - start + 1 >= toi_thieu:
+                        bi_chong.add(j)
+
+            for i, (start, end, e) in enumerate(ds):
+                # Bỏ qua sự kiện quá ngắn (đã báo su_kien_qua_ngan) và sự kiện chồng lấn trùng lặp
+                # (đã báo chong_lan) để tránh phát cờ nhầm su_kien_vs_frame.
+                if end - start + 1 < toi_thieu or i in bi_chong:
+                    continue
                 trong_doan = [frames[n] for n in sorted(frames) if start <= n <= end]
                 if ten == "eyes_closed":
                     mo = [int(r["frame"]) for r in trong_doan if r["eye"] == "open"]
@@ -270,7 +285,7 @@ def todo3_dms_su_kien_vs_frame(L):
                 if dai < toi_thieu:
                     continue
                 phu = any(max(0, min(end, e_end) - max(start, e_start) + 1) * 2 >= dai
-                          for e_start, e_end, _ in ds)
+                          for e_start, e_end in khoang_phu[ten])
                 if not phu:
                     flag("dms", clip, f"{start}-{end}", "frame_thieu_su_kien", "cao", "DMS",
                          f"{cot}={gia_tri}: {dai} frame, không có {ten} phủ ít nhất một nửa")
