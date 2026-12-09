@@ -11,4 +11,4 @@
 - Lệnh chạy thử:
 - Kết quả và tệp bằng chứng:
 - Hạn chế còn lại:
-- Người kiểm chéo và kết quả:
+- Kết quả tự kiểm tra:

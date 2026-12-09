@@ -13,7 +13,7 @@ Mỗi người push trực tiếp main và chỉ cập nhật thư mục MSV c�
 
 ```text
 ban-giao/<MSV>/
-    README.md               # Tiến độ, cách thử, hạn chế, kết quả kiểm chéo
+    README.md               # Tiến độ, cách thử, hạn chế
     todo.py                 # Chỉ hàm TODO được giao và helper cần thiết
     report_CAB-L01.csv       # Report sau khi thử phần mình
     grader_CAB-L01.txt       # Log chấm lô luyện
